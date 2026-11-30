@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <style>
+    .bg { fill: #18181b; }
+    .fg { fill: #fafafa; }
+
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #fafafa; }
+      .fg { fill: #18181b; }
+    }
+  </style>
+
+
+  <rect class="bg" x="16" y="16" width="480" height="480" rx="108" />
+
+
+  <path class="fg" d="M88 158 L112 170 V338 L256 410 L400 338 V170 L424 158 V352 L256 436 L88 352 Z" />
+
+
+  <path class="fg" fill-rule="evenodd" d="M116 122 L212 170 C240 184 256 202 256 226 V396 L116 326 V122 Z M142 162 V310 L232 355 V228 C232 212 220 200 198 189 L142 162 Z" />
+
+
+  <path class="fg" fill-rule="evenodd" d="M396 122 L300 170 C272 184 256 202 256 226 V396 L396 326 V122 Z M370 162 V310 L280 355 V228 C280 212 292 200 314 189 L370 162 Z" />
+
+
+  <path class="fg" d="M356 204 L331 271 L354 277 L324 287 L294 342 L316 281 L296 274 L324 265 Z" />
+</svg>
