@@ -14,7 +14,7 @@ export default async function DocumentPage({ params }) {
   const { spaceSlug, pageSlug } = await params
   const [workspace, page] = await Promise.all([getWorkspace(spaceSlug), getDocument(spaceSlug, pageSlug)])
   if (!page) notFound()
-  const { session, spaces, space, pages, publicGroups } = workspace
+  const { session, spaces, space, pages, pageGroups } = workspace
   const ancestors = pageAncestors(pages, pageSlug)
   const blocks = Array.isArray(page.content_json) ? page.content_json : []
   const headings = extractToc(blocks)
@@ -23,7 +23,7 @@ export default async function DocumentPage({ params }) {
 
   return (
     <WorkspaceShell spaces={spaces} space={space} tree={buildPageTree(pages)} currentSlug={pageSlug}
-      trail={ancestors.map(parent => parent.slug)} account={session?.user} publicGroups={publicGroups} toc={<RightToc headings={headings} />}>
+      trail={ancestors.map(parent => parent.slug)} account={session?.user} pageGroups={pageGroups} toc={<RightToc headings={headings} />}>
       <nav aria-label="Jalur halaman" className="mb-5">
         <ol className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           <li><Link href={spaceHref(space.slug)} className="hover:text-foreground">{space.name}</Link></li>

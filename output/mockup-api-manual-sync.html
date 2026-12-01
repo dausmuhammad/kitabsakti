@@ -1,0 +1,188 @@
+<style>
+#hybrid-api { --ha-bg:light-dark(#fff,#191e20); --ha-fg:light-dark(#1b272b,#eef5f6); --ha-muted:light-dark(#62767f,#acbec5); --ha-line:light-dark(#e1e8ea,#36464c); --ha-soft:light-dark(#f6f9f9,#242f34); --ha-teal:light-dark(#157a71,#72cdbf); --ha-on:light-dark(#fff,#142d29); --ha-warn:light-dark(#8b5d14,#e8c078); font:14px/1.5 Geist,Inter,Arial,sans-serif; color:var(--ha-fg); background:var(--ha-bg); border:1px solid var(--ha-line); border-radius:10px; overflow:hidden; }
+#hybrid-api * { box-sizing:border-box; }
+#hybrid-api [hidden] { display:none !important; }
+#hybrid-api button,#hybrid-api input,#hybrid-api select,#hybrid-api textarea { font:inherit; color:inherit; }
+#hybrid-api button { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:9px 12px; border:1px solid var(--ha-line); border-radius:7px; background:var(--ha-bg); cursor:pointer; }
+#hybrid-api button:hover { background:var(--ha-soft); }
+#hybrid-api button:disabled { opacity:.5; cursor:default; }
+#hybrid-api .ha-primary { color:var(--ha-on); background:var(--ha-teal); border-color:var(--ha-teal); }
+#hybrid-api .ha-primary:hover { background:var(--ha-teal); filter:brightness(.95); }
+#hybrid-api .ha-ghost { border-color:transparent; background:transparent; }
+#hybrid-api .ha-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+#hybrid-api .ha-between { justify-content:space-between; }
+#hybrid-api header { min-height:64px; padding:12px 20px; border-bottom:1px solid var(--ha-line); }
+#hybrid-api .ha-brand { font-size:20px; font-weight:600; letter-spacing:-.6px; }
+#hybrid-api .ha-brand svg { color:var(--ha-teal); }
+#hybrid-api .ha-body { display:grid; grid-template-columns:210px minmax(0,1fr); min-height:640px; }
+#hybrid-api aside { background:var(--ha-soft); border-right:1px solid var(--ha-line); padding:22px 12px; }
+#hybrid-api .ha-nav { width:100%; text-align:left; justify-content:flex-start; background:transparent; border-color:transparent; margin-bottom:5px; }
+#hybrid-api .ha-nav[aria-current=page] { color:var(--ha-teal); background:var(--ha-bg); border-color:var(--ha-line); }
+#hybrid-api .ha-label { margin:22px 10px 10px; font-size:12px; color:var(--ha-muted); }
+#hybrid-api main { min-width:0; padding:28px; }
+#hybrid-api h1 { font-size:27px; letter-spacing:-.8px; font-weight:600; margin:5px 0 9px; line-height:1.3; }
+#hybrid-api h2 { font-size:17px; font-weight:600; margin:0 0 10px; }
+#hybrid-api p { margin:0; }
+#hybrid-api .ha-muted { color:var(--ha-muted); }
+#hybrid-api .ha-small { font-size:12px; }
+#hybrid-api .ha-gap { margin-top:22px; }
+#hybrid-api .ha-badge { display:inline-flex; align-items:center; border:1px solid var(--ha-line); padding:2px 7px; border-radius:5px; font-size:11px; gap:4px; }
+#hybrid-api .ha-origin { color:var(--ha-teal); }
+#hybrid-api .ha-warning { color:var(--ha-warn); }
+#hybrid-api .ha-summary { padding:14px; background:var(--ha-soft); border:1px solid var(--ha-line); border-radius:8px; margin-top:20px; }
+#hybrid-api .ha-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:18px; }
+#hybrid-api .ha-endpoint { min-width:0; padding:14px; border:1px solid var(--ha-line); border-radius:8px; display:flex; flex-direction:column; align-items:flex-start; gap:10px; }
+#hybrid-api .ha-endpoint p { color:var(--ha-muted); font-size:12px; flex:1; }
+#hybrid-api .ha-endpoint strong { font-weight:500; }
+#hybrid-api .ha-endpoint button { margin-top:auto; padding:4px 0; border:0; color:var(--ha-teal); }
+#hybrid-api code { font:12px/1.6 ui-monospace,monospace; overflow-wrap:anywhere; }
+#hybrid-api .ha-method { font:600 11px/1.5 ui-monospace,monospace; border-radius:4px; padding:2px 6px; color:light-dark(#247753,#8adab0); background:light-dark(#eaf6ef,#203b2f); }
+#hybrid-api .ha-post { color:light-dark(#3269b4,#9bbff6); background:light-dark(#eef4fc,#293a50); }
+#hybrid-api .ha-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:22px; }
+#hybrid-api label { display:flex; flex-direction:column; gap:7px; min-width:0; }
+#hybrid-api input,#hybrid-api select,#hybrid-api textarea { width:100%; min-width:0; border:1px solid var(--ha-line); border-radius:7px; background:var(--ha-bg); padding:10px; }
+#hybrid-api textarea { font-family:ui-monospace,monospace; font-size:12px; }
+#hybrid-api .ha-full { grid-column:1/-1; }
+#hybrid-api .ha-notice { padding:12px 14px; border-left:3px solid var(--ha-teal); background:var(--ha-soft); margin-top:20px; border-radius:0 6px 6px 0; }
+#hybrid-api .ha-change { padding:13px 0; border-bottom:1px solid var(--ha-line); }
+#hybrid-api .ha-compare { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+#hybrid-api .ha-version { padding:14px; border:1px solid var(--ha-line); border-radius:7px; }
+#hybrid-api .ha-version p { margin:9px 0 12px; }
+#hybrid-api button[aria-pressed=true] { border-color:var(--ha-teal); color:var(--ha-teal); background:var(--ha-soft); }
+#hybrid-api pre { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--ha-soft); border-radius:7px; padding:15px; font:12px/1.7 ui-monospace,monospace; }
+#hybrid-api .ha-feedback { margin-top:14px; color:var(--ha-teal); }
+@media(max-width:850px) { #hybrid-api .ha-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } #hybrid-api main { padding:22px; } #hybrid-api .ha-body { grid-template-columns:180px minmax(0,1fr); } }
+@media(max-width:580px) { #hybrid-api .ha-body { grid-template-columns:1fr; } #hybrid-api aside { border-right:0; border-bottom:1px solid var(--ha-line); padding:10px; } #hybrid-api .ha-extra { display:none; } #hybrid-api .ha-form,#hybrid-api .ha-compare,#hybrid-api .ha-grid { grid-template-columns:1fr; } #hybrid-api main { padding:18px 14px; } }
+</style>
+<div id="hybrid-api" aria-label="Mockup katalog campuran manual dan OpenAPI">
+  <header class="ha-row ha-between"><div class="ha-row ha-brand"><i data-lucide="book-open" aria-hidden="true"></i>kitabsakti</div><div class="ha-row"><span class="ha-muted ha-small">Simulasi · data contoh</span><span class="ha-badge">Admin</span></div></header>
+  <div class="ha-body">
+    <aside aria-label="Navigasi layanan">
+      <button type="button" class="ha-nav" data-view="list" aria-current="page"><i data-lucide="blocks" aria-hidden="true"></i>Identity Service</button>
+      <button type="button" class="ha-nav" data-view="source"><i data-lucide="refresh-cw" aria-hidden="true"></i>Sumber OpenAPI</button>
+      <div class="ha-extra"><p class="ha-label">DOKUMENTASI</p><button type="button" class="ha-nav" disabled><i data-lucide="folder" aria-hidden="true"></i>General Section</button><button type="button" class="ha-nav" disabled><i data-lucide="folder" aria-hidden="true"></i>Arsitektur Sistem</button></div>
+    </aside>
+    <main>
+      <section id="ha-list">
+        <p class="ha-muted ha-small">API Catalog / Identity Service</p>
+        <h1>Identity Service</h1><p class="ha-muted">Endpoint dari OpenAPI dan dokumentasi manual dalam satu katalog.</p>
+        <div class="ha-row ha-gap"><button type="button" class="ha-primary" data-view="add"><i data-lucide="plus" aria-hidden="true"></i>Tambah endpoint</button><button type="button" id="ha-sync"><i data-lucide="refresh-cw" aria-hidden="true"></i>Sinkronkan</button></div>
+        <div class="ha-summary ha-row ha-between"><div><span class="ha-badge ha-origin">OpenAPI terhubung</span><p class="ha-small ha-muted" style="margin-top:6px">identity.example.com/v3/api-docs</p></div><button type="button" class="ha-ghost" data-view="source">Atur sumber →</button></div>
+        <p class="ha-small ha-muted ha-gap" id="ha-count">4 endpoint · 2 OpenAPI · 2 manual</p>
+        <div class="ha-grid" id="ha-cards"></div>
+        <p class="ha-feedback ha-small" id="ha-result" role="status"></p>
+      </section>
+      <section id="ha-add" hidden>
+        <button type="button" class="ha-ghost" data-view="list">← Kembali ke katalog</button><h1 class="ha-gap">Tambah endpoint manual</h1><p class="ha-muted">Endpoint ini tetap tersimpan saat OpenAPI disinkronkan.</p>
+        <form id="ha-add-form">
+          <div class="ha-form">
+            <label>Method<select id="ha-method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select></label>
+            <label>Path<input id="ha-path" value="/api/v1/users/export" pattern="/.*" required></label>
+            <label class="ha-full">Judul<input id="ha-title" value="Export pengguna" required maxlength="120"></label>
+            <label class="ha-full">Ringkasan<input id="ha-summary" value="Mengunduh daftar pengguna untuk kebutuhan pelaporan." required></label>
+            <label>Contoh request<textarea id="ha-request" rows="5">{}</textarea></label>
+            <label>Contoh response<textarea id="ha-response" rows="5">{"downloadUrl":"https://files.example.com/users.csv"}</textarea></label>
+          </div>
+          <p id="ha-add-error" class="ha-warning ha-gap" role="alert"></p>
+          <div class="ha-row ha-gap"><button type="submit" class="ha-primary">Simpan endpoint manual</button><button type="button" data-view="list">Batal</button></div>
+        </form>
+      </section>
+      <section id="ha-source" hidden>
+        <button type="button" class="ha-ghost" data-view="list">← Kembali ke katalog</button><h1 class="ha-gap">Sumber OpenAPI</h1><p class="ha-muted">Sumber ini memperbarui endpoint berlabel OpenAPI.</p>
+        <form id="ha-source-form"><div class="ha-form"><label class="ha-full">URL spesifikasi<input type="url" required value="https://identity.example.com/v3/api-docs"></label><label>Jadwal sinkronisasi<select><option>Setiap 1 jam</option><option>Setiap 24 jam</option><option>Manual saja</option></select></label><label>Autentikasi sumber<select><option>Tanpa autentikasi</option><option>Bearer token</option><option>Header API key</option></select></label></div><button type="submit" class="ha-primary ha-gap">Simpan pengaturan</button><p id="ha-source-status" class="ha-feedback" role="status"></p></form>
+        <div class="ha-notice">Endpoint manual dan catatan tambahan tidak ditimpa oleh sinkronisasi.</div>
+      </section>
+      <section id="ha-review" hidden>
+        <button type="button" class="ha-ghost" data-view="list">← Kembali ke katalog</button><h1 class="ha-gap">Tinjau hasil sinkronisasi</h1><p class="ha-muted">Contoh perubahan yang ditemukan dari OpenAPI terbaru.</p>
+        <div class="ha-change ha-gap"><span class="ha-badge ha-origin">Baru</span> <code>GET /api/v1/users/roles</code><p class="ha-small ha-muted">Tambahkan daftar peran dari spesifikasi.</p></div>
+        <div class="ha-change"><span class="ha-badge">Diperbarui</span> <code>GET /api/v1/users</code><p class="ha-small ha-muted">Deskripsi terbaru menyertakan filter status.</p></div>
+        <div class="ha-change"><span class="ha-badge ha-warning">Tidak ada di sumber</span> <code>GET /api/v1/users/{id}</code><p class="ha-small ha-muted">Tetap disimpan, ditandai untuk ditinjau.</p></div>
+        <div class="ha-gap"><h2>1 konflik perlu dipilih</h2><p><code>POST /api/v1/users</code> sudah ada sebagai endpoint manual.</p></div>
+        <div class="ha-compare">
+          <div class="ha-version"><span class="ha-badge">Versi manual</span><p>Buat pengguna internal</p><p class="ha-small ha-muted">Request: name, email, department</p><button type="button" id="ha-keep" aria-pressed="false">Tetap manual</button></div>
+          <div class="ha-version"><span class="ha-badge ha-origin">Versi OpenAPI</span><p>Registrasi pengguna</p><p class="ha-small ha-muted">Request: name, email</p><button type="button" id="ha-follow" aria-pressed="false">Ikuti OpenAPI</button></div>
+        </div>
+        <div class="ha-row ha-gap"><button type="button" class="ha-primary" id="ha-apply" disabled>Terapkan perubahan</button><button type="button" data-view="list">Batal</button></div>
+      </section>
+      <section id="ha-detail" hidden>
+        <button type="button" class="ha-ghost" data-view="list">← Kembali ke katalog</button><div class="ha-row ha-gap" id="ha-detail-labels"></div><h1 id="ha-detail-title"></h1><code id="ha-detail-path"></code><p class="ha-muted ha-gap" id="ha-detail-summary"></p><h2 class="ha-gap">Contoh request</h2><pre id="ha-detail-request"></pre><h2 class="ha-gap">Contoh response</h2><pre id="ha-detail-response"></pre><div class="ha-notice" id="ha-detail-note"></div>
+      </section>
+    </main>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('hybrid-api');
+  const el = id => document.getElementById('ha-' + id);
+  let choice = null;
+  let synced = false;
+  const endpoints = [
+    {method:'GET',path:'/api/v1/users',title:'Daftar pengguna',summary:'Mengambil daftar pengguna dengan pagination.',source:'OpenAPI',request:'{}',response:'{"data":[{"id":"contoh-001","name":"Pengguna Demo"}]}'},
+    {method:'GET',path:'/api/v1/users/{id}',title:'Detail pengguna',summary:'Mengambil profil pengguna berdasarkan ID.',source:'OpenAPI',request:'{}',response:'{"id":"contoh-001","name":"Pengguna Demo"}'},
+    {method:'POST',path:'/api/v1/users',title:'Buat pengguna internal',summary:'Mendaftarkan pengguna dengan departemen internal.',source:'Manual',request:'{"name":"Pengguna Demo","email":"demo@example.com","department":"Engineering"}',response:'{"id":"contoh-002"}'},
+    {method:'POST',path:'/api/v1/users/invite',title:'Undang pengguna',summary:'Panduan endpoint undangan yang belum ada di Swagger.',source:'Manual',request:'{"email":"demo@example.com"}',response:'{"status":"invited"}'}
+  ];
+  function view(name) {
+    ['list','add','source','review','detail'].forEach(key => { el(key).hidden = name !== key; });
+    root.querySelectorAll('aside [data-view]').forEach(button => button.setAttribute('aria-current', button.dataset.view === name ? 'page' : 'false'));
+  }
+  function badge(text, className='') { const span = document.createElement('span'); span.className = 'ha-badge ' + className; span.textContent = text; return span; }
+  function format(text) { return JSON.stringify(JSON.parse(text), null, 2); }
+  function detail(endpoint) {
+    el('detail-labels').replaceChildren(badge(endpoint.method),badge(endpoint.source, endpoint.source === 'OpenAPI' ? 'ha-origin' : ''));
+    el('detail-title').textContent = endpoint.title;
+    el('detail-path').textContent = endpoint.path;
+    el('detail-summary').textContent = endpoint.summary;
+    el('detail-request').textContent = format(endpoint.request);
+    el('detail-response').textContent = format(endpoint.response);
+    el('detail-note').textContent = endpoint.missing ? 'Tidak ditemukan di sumber terbaru. Konten terakhir tetap disimpan.' : endpoint.source === 'Manual' ? 'Dokumentasi manual · isi dikelola tim, tidak ditimpa sinkronisasi.' : 'Dikelola dari OpenAPI · perubahan mengikuti spesifikasi sumber.';
+    view('detail');
+  }
+  function render() {
+    const manual = endpoints.filter(endpoint => endpoint.source === 'Manual').length;
+    el('count').textContent = endpoints.length + ' endpoint · ' + (endpoints.length - manual) + ' OpenAPI · ' + manual + ' manual';
+    el('cards').replaceChildren();
+    endpoints.forEach(endpoint => {
+      const card = document.createElement('article'); card.className = 'ha-endpoint';
+      const labels = document.createElement('div'); labels.className = 'ha-row';
+      const method = document.createElement('span'); method.className = 'ha-method' + (endpoint.method === 'POST' ? ' ha-post' : ''); method.textContent = endpoint.method;
+      labels.append(method,badge(endpoint.source,endpoint.source === 'OpenAPI' ? 'ha-origin' : ''));
+      const path = document.createElement('code'); path.textContent = endpoint.path;
+      const title = document.createElement('strong'); title.textContent = endpoint.title;
+      const summary = document.createElement('p'); summary.textContent = endpoint.summary;
+      card.append(labels,path,title,summary);
+      if (endpoint.missing) card.append(badge('Tidak ada di sumber', 'ha-warning'));
+      const open = document.createElement('button'); open.type = 'button'; open.textContent = 'Lihat detail →'; open.addEventListener('click',() => detail(endpoint)); card.append(open);
+      el('cards').append(card);
+    });
+  }
+  root.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click',() => view(button.dataset.view)));
+  el('add-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const method = el('method').value, path = el('path').value.trim(), title = el('title').value.trim(), summary = el('summary').value.trim();
+    el('add-error').textContent = '';
+    if (!title || !summary || !path.startsWith('/')) { el('add-error').textContent = 'Isi judul, ringkasan, dan path yang diawali /.'; return; }
+    if (endpoints.some(endpoint => endpoint.method === method && endpoint.path === path)) { el('add-error').textContent = 'Method dan path sudah ada. Gunakan endpoint yang berbeda.'; return; }
+    try { format(el('request').value); format(el('response').value); } catch { el('add-error').textContent = 'Contoh request dan response harus berupa JSON valid.'; return; }
+    endpoints.push({ method,path,title,summary,source:'Manual',request:el('request').value,response:el('response').value });
+    render(); view('list'); el('result').textContent = 'Endpoint manual ditambahkan ke pratinjau. Tidak ada data dikirim ke server.';
+  });
+  el('source-form').addEventListener('submit', event => { event.preventDefault(); el('source-status').textContent = 'Pengaturan disimpan hanya di pratinjau ini.'; });
+  el('sync').addEventListener('click', () => {
+    if (synced) { el('result').textContent = 'Simulasi sinkronisasi selesai: tidak ada perubahan baru. Endpoint manual tetap tersimpan.'; return; }
+    choice = null; el('keep').setAttribute('aria-pressed','false'); el('follow').setAttribute('aria-pressed','false'); el('apply').disabled = true; view('review');
+  });
+  function choose(value) { choice = value; el('keep').setAttribute('aria-pressed',String(value === 'manual')); el('follow').setAttribute('aria-pressed',String(value === 'openapi')); el('apply').disabled = false; }
+  el('keep').addEventListener('click',() => choose('manual'));
+  el('follow').addEventListener('click',() => choose('openapi'));
+  el('apply').addEventListener('click',() => {
+    if (!choice) return;
+    endpoints.find(endpoint => endpoint.method === 'GET' && endpoint.path === '/api/v1/users').summary = 'Mengambil daftar pengguna dengan pagination dan filter status.';
+    endpoints.find(endpoint => endpoint.path === '/api/v1/users/{id}').missing = true;
+    endpoints.push({method:'GET',path:'/api/v1/users/roles',title:'Daftar peran pengguna',summary:'Referensi peran yang tersedia pada layanan.',source:'OpenAPI',request:'{}',response:'{"data":["admin","editor"]}'});
+    if (choice === 'openapi') Object.assign(endpoints.find(endpoint => endpoint.method === 'POST' && endpoint.path === '/api/v1/users'), {title:'Registrasi pengguna',summary:'Registrasi pengguna sesuai kontrak OpenAPI.',source:'OpenAPI',request:'{"name":"Pengguna Demo","email":"demo@example.com"}'});
+    synced = true; render(); view('list'); el('result').textContent = 'Simulasi selesai: 1 baru, 1 diperbarui, 1 ditandai tidak ada di sumber. Konflik diselesaikan dengan pilihan ' + (choice === 'manual' ? 'tetap manual.' : 'ikuti OpenAPI.');
+  });
+  render();
+})();
+</script>

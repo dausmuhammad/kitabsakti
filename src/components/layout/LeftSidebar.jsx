@@ -40,15 +40,15 @@ export function SpaceSwitcher({ spaces, space }) {
   )
 }
 
-const publicGroupsKey = "kitabsakti:public-sidebar-groups"
+const pageGroupsKey = "kitabsakti:public-sidebar-groups"
 
-function subscribeToPublicGroups(listener) {
-  window.addEventListener(publicGroupsKey, listener)
-  return () => window.removeEventListener(publicGroupsKey, listener)
+function subscribeToPageGroups(listener) {
+  window.addEventListener(pageGroupsKey, listener)
+  return () => window.removeEventListener(pageGroupsKey, listener)
 }
 
-function readPublicGroups() {
-  return sessionStorage.getItem(publicGroupsKey) ?? "{}"
+function readPageGroups() {
+  return sessionStorage.getItem(pageGroupsKey) ?? "{}"
 }
 
 function filterTree(tree, query) {
@@ -58,22 +58,22 @@ function filterTree(tree, query) {
   })
 }
 
-function PublicSpaceTree({ groups, space, trail, currentSlug, onNavigate }) {
-  const preferences = JSON.parse(useSyncExternalStore(subscribeToPublicGroups, readPublicGroups, () => "{}"))
+function SpaceNavigation({ groups, space, trail, currentSlug, onNavigate }) {
+  const preferences = JSON.parse(useSyncExternalStore(subscribeToPageGroups, readPageGroups, () => "{}"))
   const [filter, setFilter] = useState("")
   const input = useRef(null)
   const query = filter.trim().toLowerCase()
   const visibleGroups = query ? groups.map(group => ({
     ...group,
     tree: group.space.name.toLowerCase().includes(query) ? group.tree : filterTree(group.tree, query),
-  })).filter(group => group.tree.length) : groups
+  })).filter(group => group.tree.length || group.space.name.toLowerCase().includes(query)) : groups
 
   useEffect(() => {
     function focusFilter(event) {
       if (event.key !== "/" || event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return
       if (event.target instanceof Element) {
         if (event.target.closest("input, textarea, select, [contenteditable]")) return
-        if (event.target.closest('[role="dialog"]') && !event.target.closest("[data-public-filter]")) return
+        if (event.target.closest('[role="dialog"]') && !event.target.closest("[data-page-filter]")) return
       }
       if (!input.current?.getClientRects().length) return
       event.preventDefault()
@@ -109,7 +109,7 @@ function PublicSpaceTree({ groups, space, trail, currentSlug, onNavigate }) {
   }
 
   return (
-    <div className="flex flex-col gap-1" data-public-filter={Boolean(filter)} onKeyDown={handleKeys}>
+    <div className="flex flex-col gap-1" data-page-filter={Boolean(filter)} onKeyDown={handleKeys}>
       <InputGroup className="mb-2 h-8">
         <InputGroupAddon><HugeiconsIcon icon={Search01Icon} aria-hidden="true" /></InputGroupAddon>
         <InputGroupInput ref={input} type="search" aria-label="Filter menu dokumentasi" aria-keyshortcuts="/"
@@ -124,9 +124,9 @@ function PublicSpaceTree({ groups, space, trail, currentSlug, onNavigate }) {
             open={query ? undefined : preferences[group.space.id] ?? (!space || active)}
             onOpenChange={open => {
               if (query) return
-              const saved = JSON.parse(readPublicGroups())
-              sessionStorage.setItem(publicGroupsKey, JSON.stringify({ ...saved, [group.space.id]: open }))
-              window.dispatchEvent(new Event(publicGroupsKey))
+              const saved = JSON.parse(readPageGroups())
+              sessionStorage.setItem(pageGroupsKey, JSON.stringify({ ...saved, [group.space.id]: open }))
+              window.dispatchEvent(new Event(pageGroupsKey))
             }}>
             <CollapsibleTrigger asChild>
               <Button size="sm" variant="ghost" className="group/disclosure w-full min-w-0 justify-start gap-2 px-1.5">
@@ -136,6 +136,11 @@ function PublicSpaceTree({ groups, space, trail, currentSlug, onNavigate }) {
               </Button>
             </CollapsibleTrigger>
             <CollapsibleContent className="pb-2">
+              {!group.tree.length && (
+                <Button asChild size="sm" variant="ghost" className="w-full justify-start">
+                  <Link href={spaceHref(group.space.slug)} onClick={onNavigate}>Buka ruang</Link>
+                </Button>
+              )}
               <PageTree tree={group.tree} space={group.space} trail={active ? trail : []} currentSlug={active ? currentSlug : undefined}
                 onNavigate={onNavigate} showHeading={false} expandMatches={Boolean(query)} />
             </CollapsibleContent>
@@ -146,7 +151,7 @@ function PublicSpaceTree({ groups, space, trail, currentSlug, onNavigate }) {
   )
 }
 
-export function MobileNavigation({ spaces, space, tree, trail, currentSlug, role, publicGroups }) {
+export function MobileNavigation({ spaces, space, trail, currentSlug, role, pageGroups }) {
   const [open, setOpen] = useState(false)
   if (!spaces.length && role !== "admin") return null
   return (
@@ -156,41 +161,32 @@ export function MobileNavigation({ spaces, space, tree, trail, currentSlug, role
           <HugeiconsIcon icon={SidebarLeftIcon} />
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="data-[side=left]:w-64 data-[side=left]:max-w-[85vw]"
+      <SheetContent side="left" className="data-[side=left]:w-72 data-[side=left]:max-w-[85vw]"
         onEscapeKeyDown={event => {
           const focused = document.activeElement
-          if (focused?.matches("input, a[href]") && focused.closest('[data-public-filter="true"]')) event.preventDefault()
+          if (focused?.matches("input, a[href]") && focused.closest('[data-page-filter="true"]')) event.preventDefault()
         }}>
         <SheetHeader>
           <SheetTitle>Dokumentasi</SheetTitle>
-          <SheetDescription>{role ? "Pilih ruang atau halaman." : "Halaman dikelompokkan berdasarkan ruang."}</SheetDescription>
+          <SheetDescription>Halaman dikelompokkan berdasarkan ruang.</SheetDescription>
         </SheetHeader>
         <div className="flex min-h-0 flex-col gap-4 overflow-y-auto px-3 pb-4">
-          {role && <nav aria-label="Ruang" className="flex flex-col gap-1">
-            {spaces.map(item => (
-              <Button key={item.id} variant={item.id === space?.id ? "secondary" : "ghost"} asChild className="justify-start">
-                <Link href={spaceHref(item.slug)} onClick={() => setOpen(false)}><span className="min-w-0 truncate"><SpaceName space={item} /></span></Link>
-              </Button>
-            ))}
-          </nav>}
-          {!!publicGroups?.length && <PublicSpaceTree groups={publicGroups} space={space} trail={trail} currentSlug={currentSlug} onNavigate={() => setOpen(false)} />}
-          {role === "admin" && <AdminManageDialog currentSpaceId={space?.id} />}
+          {!!pageGroups?.length && <SpaceNavigation groups={pageGroups} space={space} trail={trail} currentSlug={currentSlug} onNavigate={() => setOpen(false)} />}
           {role && space && <CreatePageModal spaceId={space.id} onNavigate={() => setOpen(false)} />}
-          {role && space && <PageTree key={currentSlug ?? space.slug} tree={tree} space={space} trail={trail} currentSlug={currentSlug} onNavigate={() => setOpen(false)} />}
+          {role === "admin" && <div className="border-t pt-4"><AdminManageDialog currentSpaceId={space?.id} /></div>}
         </div>
       </SheetContent>
     </Sheet>
   )
 }
 
-export function LeftSidebar({ tree, space, trail, currentSlug, role, publicGroups }) {
-  if (!space && role !== "admin" && !publicGroups?.length) return null
+export function LeftSidebar({ space, trail, currentSlug, role, pageGroups }) {
+  if (!space && role !== "admin" && !pageGroups?.length) return null
   return (
-    <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-60 shrink-0 overflow-x-hidden overflow-y-auto border-e bg-sidebar px-2 py-6 lg:group-data-[sidebar=open]/workspace:block" id="desktop-page-tree">
-      {role === "admin" && <div className="mb-4"><AdminManageDialog currentSpaceId={space?.id} /></div>}
-      {role && space && <div className="mb-4"><CreatePageModal spaceId={space.id} /></div>}
-      {!!publicGroups?.length && <PublicSpaceTree groups={publicGroups} space={space} trail={trail} currentSlug={currentSlug} />}
-      {role && space && <PageTree key={currentSlug ?? space.slug} tree={tree} space={space} trail={trail} currentSlug={currentSlug} />}
+    <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-72 shrink-0 overflow-x-hidden overflow-y-auto border-e bg-sidebar px-2 py-6 lg:group-data-[sidebar=open]/workspace:block" id="desktop-page-tree">
+      {!!pageGroups?.length && <SpaceNavigation groups={pageGroups} space={space} trail={trail} currentSlug={currentSlug} />}
+      {role && space && <div className="mt-4"><CreatePageModal spaceId={space.id} /></div>}
+      {role === "admin" && <div className="mt-4 border-t pt-4"><AdminManageDialog currentSpaceId={space?.id} /></div>}
     </aside>
   )
 }

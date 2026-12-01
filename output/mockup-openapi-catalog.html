@@ -1,0 +1,214 @@
+<style>
+#api-concept { --ac-bg:light-dark(#fff,#191e20); --ac-fg:light-dark(#19252a,#eff5f6); --ac-muted:light-dark(#61747d,#a8bbc3); --ac-line:light-dark(#e3e9eb,#354247); --ac-soft:light-dark(#f6f9f9,#232d31); --ac-primary:light-dark(#147b72,#62c6b7); --ac-on:light-dark(#fff,#112a27); --ac-green:light-dark(#237650,#7cd5a5); --ac-blue:light-dark(#3569b1,#96baf3); font:14px/1.5 Geist,Inter,Arial,sans-serif; color:var(--ac-fg); background:var(--ac-bg); border:1px solid var(--ac-line); border-radius:10px; overflow:hidden; }
+#api-concept * { box-sizing:border-box; }
+#api-concept [hidden] { display:none !important; }
+#api-concept button, #api-concept input, #api-concept select, #api-concept textarea { font:inherit; color:inherit; }
+#api-concept button { display:inline-flex; align-items:center; justify-content:center; gap:7px; border:1px solid var(--ac-line); background:var(--ac-bg); border-radius:7px; padding:8px 11px; cursor:pointer; }
+#api-concept button:hover { background:var(--ac-soft); }
+#api-concept button:disabled { cursor:default; opacity:.65; }
+#api-concept .ac-primary { background:var(--ac-primary); border-color:var(--ac-primary); color:var(--ac-on); }
+#api-concept .ac-primary:hover { filter:brightness(.96); background:var(--ac-primary); }
+#api-concept .ac-ghost { border-color:transparent; background:transparent; }
+#api-concept .ac-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+#api-concept .ac-between { justify-content:space-between; }
+#api-concept .ac-muted { color:var(--ac-muted); }
+#api-concept .ac-small { font-size:12px; }
+#api-concept header { min-height:64px; padding:12px 20px; border-bottom:1px solid var(--ac-line); }
+#api-concept .ac-brand { font-size:20px; font-weight:600; letter-spacing:-.7px; }
+#api-concept .ac-brand i { color:var(--ac-primary); }
+#api-concept .ac-body { display:grid; grid-template-columns:220px minmax(0,1fr); min-height:650px; }
+#api-concept aside { background:var(--ac-soft); padding:22px 12px; border-right:1px solid var(--ac-line); min-width:0; }
+#api-concept .ac-nav { width:100%; justify-content:flex-start; background:transparent; border-color:transparent; text-align:left; }
+#api-concept .ac-nav[aria-current=page] { background:var(--ac-bg); border-color:var(--ac-line); color:var(--ac-primary); }
+#api-concept .ac-side-title { color:var(--ac-muted); margin:24px 10px 8px; font-size:12px; }
+#api-concept .ac-side-item { margin-top:4px; }
+#api-concept .ac-side-item code { font-size:12px; overflow-wrap:anywhere; }
+#api-concept main { padding:30px; min-width:0; }
+#api-concept h1 { font-size:27px; line-height:1.25; letter-spacing:-.8px; font-weight:600; margin:8px 0; }
+#api-concept h2 { font-size:17px; font-weight:600; margin:0 0 12px; }
+#api-concept p { margin:0; }
+#api-concept .ac-intro { margin-bottom:26px; }
+#api-concept .ac-badge { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--ac-line); border-radius:5px; padding:2px 7px; font-size:11px; font-weight:500; }
+#api-concept .ac-good { color:var(--ac-green); }
+#api-concept .ac-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+#api-concept .ac-service { display:flex; flex-direction:column; align-items:stretch; text-align:left; gap:14px; padding:17px; min-width:0; }
+#api-concept .ac-service strong { font-size:16px; font-weight:600; }
+#api-concept .ac-service p { min-height:62px; color:var(--ac-muted); font-size:13px; }
+#api-concept .ac-service .ac-foot { border-top:1px solid var(--ac-line); padding-top:12px; color:var(--ac-primary); }
+#api-concept .ac-section { margin-top:26px; }
+#api-concept .ac-note { border-left:3px solid var(--ac-primary); padding:10px 14px; background:var(--ac-soft); border-radius:0 6px 6px 0; margin-top:20px; }
+#api-concept .ac-method { font:600 11px/1.5 ui-monospace,monospace; padding:2px 6px; border-radius:4px; color:var(--ac-green); background:light-dark(#eaf5ef,#20392f); }
+#api-concept .ac-post { color:var(--ac-blue); background:light-dark(#edf3fc,#26374c); }
+#api-concept .ac-path { font:15px/1.6 ui-monospace,monospace; overflow-wrap:anywhere; }
+#api-concept .ac-tabbar { display:flex; flex-wrap:wrap; border-bottom:1px solid var(--ac-line); gap:12px; margin:26px 0 18px; }
+#api-concept .ac-tabbar button { border:0; border-bottom:2px solid transparent; border-radius:0; padding:10px 1px; background:transparent; color:var(--ac-muted); }
+#api-concept .ac-tabbar button[aria-selected=true] { color:var(--ac-primary); border-bottom-color:var(--ac-primary); }
+#api-concept table { width:100%; border-collapse:collapse; text-align:left; }
+#api-concept th, #api-concept td { padding:12px 8px; border-bottom:1px solid var(--ac-line); vertical-align:top; overflow-wrap:anywhere; }
+#api-concept th { color:var(--ac-muted); font-weight:500; font-size:12px; }
+#api-concept pre { padding:16px; background:var(--ac-soft); border:1px solid var(--ac-line); border-radius:7px; white-space:pre-wrap; overflow-wrap:anywhere; font:13px/1.7 ui-monospace,monospace; margin:12px 0; }
+#api-concept .ac-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+#api-concept label { display:flex; flex-direction:column; gap:7px; font-weight:500; min-width:0; }
+#api-concept input, #api-concept select, #api-concept textarea { width:100%; min-width:0; border:1px solid var(--ac-line); border-radius:7px; background:var(--ac-bg); padding:10px; font-weight:400; }
+#api-concept .ac-wide { grid-column:1/-1; }
+#api-concept .ac-divider { border:0; border-top:1px solid var(--ac-line); margin:24px 0; }
+#api-concept .ac-history { display:grid; gap:0; }
+#api-concept .ac-history>div { padding:12px 0; border-bottom:1px solid var(--ac-line); }
+#api-concept .ac-feedback { color:var(--ac-green); margin-top:12px; }
+@media(max-width:800px) { #api-concept .ac-grid { grid-template-columns:1fr; } #api-concept .ac-service p { min-height:0; } #api-concept .ac-body { grid-template-columns:185px minmax(0,1fr); } #api-concept main { padding:22px; } }
+@media(max-width:560px) { #api-concept .ac-body { grid-template-columns:1fr; } #api-concept aside { border-right:0; border-bottom:1px solid var(--ac-line); padding:12px; } #api-concept .ac-extra-nav { display:none; } #api-concept main { padding:20px 16px; } #api-concept .ac-form { grid-template-columns:1fr; } #api-concept header { padding:12px; } #api-concept .ac-header-search { display:none; } }
+</style>
+<div id="api-concept" aria-label="Mockup API Catalog kitabsakti, pratinjau admin dengan data ilustrasi">
+  <header class="ac-row ac-between">
+    <div class="ac-row ac-brand"><i data-lucide="book-open" aria-hidden="true"></i>kitabsakti</div>
+    <div class="ac-row"><span class="ac-muted ac-small ac-header-search">Pratinjau · data ilustrasi</span><span class="ac-badge">Admin</span></div>
+  </header>
+  <div class="ac-body">
+    <aside aria-label="Navigasi katalog">
+      <button type="button" class="ac-nav" data-screen="catalog" aria-current="page"><i data-lucide="blocks" aria-hidden="true"></i>API Catalog</button>
+      <div id="ac-endpoint-nav" hidden>
+        <p class="ac-side-title" id="ac-nav-name">Identity Service</p>
+        <div id="ac-endpoints"></div>
+      </div>
+      <div class="ac-extra-nav">
+        <p class="ac-side-title">DOKUMENTASI</p>
+        <button type="button" class="ac-nav" disabled><i data-lucide="folder" aria-hidden="true"></i>General Section</button>
+        <button type="button" class="ac-nav" disabled><i data-lucide="folder" aria-hidden="true"></i>Arsitektur Sistem</button>
+        <button type="button" class="ac-nav" disabled><i data-lucide="folder" aria-hidden="true"></i>SOP Operasional</button>
+      </div>
+    </aside>
+    <main>
+      <section id="ac-catalog">
+        <div class="ac-intro"><p class="ac-muted ac-small">Dokumentasi API</p><h1>API Catalog</h1><p class="ac-muted">Referensi endpoint yang tersinkron dari OpenAPI.</p></div>
+        <div class="ac-grid">
+          <button type="button" class="ac-service" data-service="identity"><span class="ac-row ac-between"><i data-lucide="users" aria-hidden="true"></i><span class="ac-badge">Internal</span></span><strong>Identity Service</strong><p>Autentikasi dan pengelolaan pengguna.</p><span class="ac-muted ac-small">3 endpoint · OpenAPI 3.0.3</span><span class="ac-small ac-good">Tersinkron · 10:20 WIB</span><span class="ac-foot">Buka katalog →</span></button>
+          <button type="button" class="ac-service" data-service="orders"><span class="ac-row ac-between"><i data-lucide="shopping-bag" aria-hidden="true"></i><span class="ac-badge">Publik</span></span><strong>Order Service</strong><p>Pembuatan dan pelacakan pesanan.</p><span class="ac-muted ac-small">3 endpoint · OpenAPI 3.0.3</span><span class="ac-small ac-good">Tersinkron · 10:15 WIB</span><span class="ac-foot">Buka katalog →</span></button>
+          <button type="button" class="ac-service" data-service="inventory"><span class="ac-row ac-between"><i data-lucide="package" aria-hidden="true"></i><span class="ac-badge">Internal</span></span><strong>Inventory Service</strong><p>Referensi produk dan ketersediaan stok.</p><span class="ac-muted ac-small">3 endpoint · OpenAPI 3.0.3</span><span class="ac-small ac-good">Tersinkron · 10:10 WIB</span><span class="ac-foot">Buka katalog →</span></button>
+        </div>
+      </section>
+      <section id="ac-detail" hidden>
+        <div class="ac-row ac-between"><button type="button" class="ac-ghost" data-screen="catalog">← Semua layanan</button><button type="button" data-screen="settings"><i data-lucide="settings-2" aria-hidden="true"></i>Sumber & sinkronisasi</button></div>
+        <div class="ac-intro ac-section"><p class="ac-muted ac-small" id="ac-service-name">Identity Service / Users</p><h1 id="ac-endpoint-title">Daftar pengguna</h1><p class="ac-muted" id="ac-summary">Mengambil daftar pengguna dengan pagination.</p></div>
+        <div class="ac-row"><span id="ac-method" class="ac-method">GET</span><code class="ac-path" id="ac-path">/api/v1/users</code><span class="ac-badge"><i data-lucide="lock-keyhole" aria-hidden="true"></i>Bearer token</span></div>
+        <div class="ac-note ac-small">Dikelola dari OpenAPI · detail endpoint mengikuti sumber saat sinkronisasi.</div>
+        <div class="ac-tabbar" role="tablist" aria-label="Detail endpoint">
+          <button type="button" id="ac-request-tab" role="tab" aria-selected="true" aria-controls="ac-request" data-detail-tab="request">Request</button>
+          <button type="button" id="ac-response-tab" role="tab" aria-selected="false" aria-controls="ac-response" data-detail-tab="response">Response</button>
+          <button type="button" id="ac-notes-tab" role="tab" aria-selected="false" aria-controls="ac-notes" data-detail-tab="notes">Catatan tambahan</button>
+        </div>
+        <div id="ac-request" role="tabpanel" aria-labelledby="ac-request-tab"><h2 id="ac-request-heading">Query parameters</h2><div id="ac-request-content"></div></div>
+        <div id="ac-response" role="tabpanel" aria-labelledby="ac-response-tab" hidden><div class="ac-row"><span class="ac-badge ac-good">200 OK</span><span class="ac-muted ac-small">application/json · contoh dari spesifikasi</span></div><pre id="ac-response-code"></pre></div>
+        <div id="ac-notes" role="tabpanel" aria-labelledby="ac-notes-tab" hidden><h2>Catatan tim</h2><p class="ac-muted">Disimpan terpisah dari OpenAPI, tetap ada setelah sinkronisasi.</p><label class="ac-section">Catatan<textarea rows="4" id="ac-note-input" placeholder="Tambahkan panduan penggunaan endpoint…"></textarea></label><button type="button" id="ac-save-note" class="ac-section">Simpan catatan</button><p id="ac-note-status" class="ac-feedback ac-small" role="status"></p></div>
+      </section>
+      <section id="ac-settings" hidden>
+        <button type="button" class="ac-ghost" data-screen="detail">← Kembali ke endpoint</button>
+        <div class="ac-intro ac-section"><p class="ac-muted ac-small" id="ac-settings-service">Identity Service</p><h1>Sumber & sinkronisasi</h1><p class="ac-muted">Pengaturan sumber OpenAPI · hanya admin.</p></div>
+        <form id="ac-settings-form">
+          <div class="ac-form">
+            <label class="ac-wide">URL spesifikasi OpenAPI<input id="ac-source-url" type="url" value="https://identity.example.com/v3/api-docs" required></label>
+            <label>Ruang tujuan<select><option>Dokumentasi API</option><option>General Section</option></select></label>
+            <label>Visibilitas katalog<select id="ac-visibility"><option>Internal · pengguna masuk</option><option>Publik</option></select></label>
+            <label>Autentikasi sumber<select><option>Tanpa autentikasi</option><option>Bearer token</option><option>Header API key</option></select></label>
+            <label>Sinkronisasi otomatis<select><option>Setiap 1 jam</option><option>Setiap 15 menit</option><option>Setiap 24 jam</option><option>Manual saja</option></select></label>
+          </div>
+          <div class="ac-row ac-section"><button type="submit">Simpan pengaturan</button><span id="ac-settings-status" class="ac-small ac-good" role="status"></span></div>
+        </form>
+        <hr class="ac-divider">
+        <div class="ac-row ac-between"><div><h2>Sinkronisasi terakhir</h2><p id="ac-last-sync" class="ac-muted ac-small">Berhasil · hari ini, 10:20 WIB</p></div><button type="button" class="ac-primary" id="ac-sync"><i data-lucide="refresh-cw" aria-hidden="true"></i>Sinkronkan sekarang</button></div>
+        <div id="ac-sync-result" class="ac-note" role="status" hidden></div>
+        <p class="ac-small ac-muted ac-section">Jika sumber gagal diakses atau tidak valid, katalog terakhir yang berhasil tetap tersedia.</p>
+      </section>
+    </main>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('api-concept');
+  const el = id => document.getElementById('ac-' + id);
+  const services = {
+    identity: { name:'Identity Service', host:'identity', tag:'Users', internal:true, endpoints:[['GET','/api/v1/users','Daftar pengguna'],['GET','/api/v1/users/{id}','Detail pengguna'],['POST','/api/v1/users','Buat pengguna']] },
+    orders: { name:'Order Service', host:'orders', tag:'Orders', internal:false, endpoints:[['GET','/api/v1/orders','Daftar pesanan'],['GET','/api/v1/orders/{id}','Detail pesanan'],['POST','/api/v1/orders','Buat pesanan']] },
+    inventory: { name:'Inventory Service', host:'inventory', tag:'Products', internal:true, endpoints:[['GET','/api/v1/products','Daftar produk'],['GET','/api/v1/products/{id}','Detail produk'],['POST','/api/v1/products','Buat produk']] }
+  };
+  let serviceKey = 'identity';
+  let endpointIndex = 0;
+  const notes = {};
+  const settings = {};
+  function screen(name) {
+    ['catalog','detail','settings'].forEach(key => { el(key).hidden = key !== name; });
+    el('endpoint-nav').hidden = name === 'catalog';
+    root.querySelector('aside [data-screen="catalog"]').setAttribute('aria-current', name === 'catalog' ? 'page' : 'false');
+  }
+  function tab(name) {
+    ['request','response','notes'].forEach(key => {
+      el(key).hidden = key !== name;
+      el(key + '-tab').setAttribute('aria-selected', String(key === name));
+    });
+  }
+  function renderEndpoint() {
+    const service = services[serviceKey];
+    const [method,path,title] = service.endpoints[endpointIndex];
+    el('service-name').textContent = service.name + ' / ' + service.tag;
+    el('endpoint-title').textContent = title;
+    el('summary').textContent = method === 'POST' ? 'Membuat data baru sesuai request body.' : path.includes('{id}') ? 'Mengambil satu data berdasarkan ID.' : 'Mengambil daftar data dengan pagination.';
+    el('method').textContent = method;
+    el('method').className = 'ac-method' + (method === 'POST' ? ' ac-post' : '');
+    el('path').textContent = path;
+    el('request-heading').textContent = method === 'POST' ? 'Request body · application/json' : path.includes('{id}') ? 'Path parameter' : 'Query parameters';
+    const content = el('request-content');
+    content.replaceChildren();
+    if (method === 'POST') {
+      const code = document.createElement('pre');
+      code.textContent = JSON.stringify({ name: 'Data contoh' }, null, 2);
+      content.appendChild(code);
+    } else {
+      const table = document.createElement('table');
+      const head = table.createTHead().insertRow();
+      ['Parameter','Tipe','Keterangan'].forEach(label => { const th = document.createElement('th'); th.scope = 'col'; th.textContent = label; head.appendChild(th); });
+      const body = table.createTBody();
+      const rows = path.includes('{id}') ? [['id','string','Wajib · ID data']] : [['page','integer','Opsional · default 1'],['limit','integer','Opsional · default 20']];
+      rows.forEach(values => { const row = body.insertRow(); values.forEach(value => { row.insertCell().textContent = value; }); });
+      content.appendChild(table);
+    }
+    el('response-code').textContent = JSON.stringify({ data: path.includes('{id}') || method === 'POST' ? { id:'contoh-001', name:'Data contoh' } : [{ id:'contoh-001', name:'Data contoh' }] }, null, 2);
+    root.querySelector('#ac-response .ac-badge').textContent = method === 'POST' ? '201 Created' : '200 OK';
+    el('note-input').value = notes[serviceKey + ':' + endpointIndex] || '';
+    el('note-status').textContent = '';
+    el('endpoints').querySelectorAll('button').forEach((button,index) => button.setAttribute('aria-current', index === endpointIndex ? 'page' : 'false'));
+    tab('request');
+  }
+  function openService(key) {
+    serviceKey = key;
+    endpointIndex = 0;
+    const service = services[key];
+    el('nav-name').textContent = service.tag;
+    el('settings-service').textContent = service.name;
+    el('source-url').value = settings[key]?.url || 'https://' + service.host + '.example.com/v3/api-docs';
+    el('visibility').selectedIndex = settings[key]?.visibility ?? (service.internal ? 0 : 1);
+    el('sync-result').hidden = true;
+    el('settings-status').textContent = '';
+    const nav = el('endpoints');
+    nav.replaceChildren();
+    service.endpoints.forEach(([method,path],index) => {
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'ac-nav ac-side-item';
+      const badge = document.createElement('span'); badge.className = 'ac-method' + (method === 'POST' ? ' ac-post' : ''); badge.textContent = method;
+      const label = document.createElement('code'); label.textContent = path.replace('/api/v1','');
+      button.append(badge,label);
+      button.addEventListener('click', () => { endpointIndex = index; renderEndpoint(); screen('detail'); });
+      nav.appendChild(button);
+    });
+    renderEndpoint(); screen('detail');
+  }
+  root.querySelectorAll('[data-service]').forEach(button => button.addEventListener('click', () => openService(button.dataset.service)));
+  root.querySelectorAll('[data-screen]').forEach(button => button.addEventListener('click', () => screen(button.dataset.screen)));
+  root.querySelectorAll('[data-detail-tab]').forEach(button => button.addEventListener('click', () => tab(button.dataset.detailTab)));
+  el('save-note').addEventListener('click', () => { notes[serviceKey + ':' + endpointIndex] = el('note-input').value; el('note-status').textContent = 'Catatan tersimpan dalam pratinjau ini.'; });
+  el('settings-form').addEventListener('submit', event => { event.preventDefault(); settings[serviceKey] = { url:el('source-url').value, visibility:el('visibility').selectedIndex }; el('settings-status').textContent = 'Tersimpan di pratinjau.'; });
+  el('sync').addEventListener('click', () => {
+    el('sync-result').hidden = false;
+    el('sync-result').textContent = 'Simulasi selesai · spesifikasi valid, tidak ada perubahan endpoint. Catatan tim tetap tersimpan.';
+    el('last-sync').textContent = 'Simulasi berhasil · baru saja';
+  });
+})();
+</script>

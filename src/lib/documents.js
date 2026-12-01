@@ -31,21 +31,17 @@ export const getWorkspace = cache(async function getWorkspace(spaceSlug) {
   const canEdit = canEditDocs(session)
   const spaces = await listSpaces(canEdit)
   const space = spaces.find(item => item.slug === spaceSlug)
-  if (canEdit && !space) return { session, spaces, space, pages: [] }
-
   const { rows: pages } = await database().query(
     visiblePages + `
     SELECT id, space_id, parent_id, title, slug, status FROM visible_pages
-    WHERE NOT $1::boolean OR space_id = $2
     ORDER BY order_index, title, id`,
-    [canEdit, space?.id ?? null],
+    [canEdit],
   )
-  if (canEdit) return { session, spaces, space, pages }
 
   const bySpace = new Map(spaces.map(item => [item.id, []]))
   for (const page of pages) bySpace.get(page.space_id)?.push(page)
-  const publicGroups = spaces.map(item => ({ space: item, tree: buildPageTree(bySpace.get(item.id)) }))
-  return { session, spaces, space, pages: bySpace.get(space?.id) ?? [], publicGroups }
+  const pageGroups = spaces.map(item => ({ space: item, tree: buildPageTree(bySpace.get(item.id)) }))
+  return { session, spaces, space, pages: bySpace.get(space?.id) ?? [], pageGroups }
 })
 
 export async function getDocument(spaceSlug, pageSlug) {

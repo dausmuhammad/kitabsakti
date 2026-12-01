@@ -1,0 +1,142 @@
+<div id="kitab-role-preview" class="viz-controls" style="margin-bottom:14px">
+  <button type="button" class="btn" data-preview-role="public" aria-pressed="false">Publik</button>
+  <button type="button" class="btn" data-preview-role="admin" aria-pressed="true">Admin</button>
+</div>
+<style>
+#kitab-admin-mock { --ks-bg:light-dark(#ffffff,#191c1d); --ks-fg:light-dark(#1d2528,#f7f9f9); --ks-muted:light-dark(#63757b,#adbfc5); --ks-line:light-dark(#e5eaec,#333c40); --ks-side:light-dark(#fafcfc,#222a2d); --ks-accent:light-dark(#167b72,#63c2b6); font-family:Geist,Inter,Arial,sans-serif; color:var(--ks-fg); background:var(--ks-bg); font-size:14px; border:1px solid var(--ks-line); border-radius:10px; overflow:hidden; }
+#kitab-admin-mock * { box-sizing:border-box; }
+#kitab-admin-mock .ks-header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; min-height:64px; padding:12px 20px; border-bottom:1px solid var(--ks-line); }
+#kitab-admin-mock .ks-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+#kitab-admin-mock .ks-brand { font-size:20px; font-weight:600; letter-spacing:-.7px; display:flex; align-items:center; gap:9px; }
+#kitab-admin-mock .ks-brand i { color:var(--ks-accent); }
+#kitab-admin-mock button { font:inherit; color:inherit; background:var(--ks-bg); border:1px solid var(--ks-line); border-radius:7px; padding:8px 11px; display:inline-flex; align-items:center; gap:8px; text-align:left; }
+#kitab-admin-mock .ks-muted { color:var(--ks-muted); }
+#kitab-admin-mock .ks-ghost { border-color:transparent; background:transparent; }
+#kitab-admin-mock .ks-body { display:grid; grid-template-columns:210px minmax(0,1fr); min-height:470px; }
+#kitab-admin-mock .ks-sidebar { padding:24px 12px; background:var(--ks-side); border-right:1px solid var(--ks-line); }
+#kitab-admin-mock .ks-manage { width:100%; align-items:flex-start; line-height:1.5; background:transparent; border-color:transparent; }
+#kitab-admin-mock [hidden] { display:none !important; }
+#kitab-admin-mock .ks-filter { display:flex; align-items:center; gap:8px; border:1px solid var(--ks-line); border-radius:7px; padding:7px 9px; margin-bottom:14px; background:var(--ks-bg); }
+#kitab-admin-mock .ks-filter input { min-width:0; width:100%; font:inherit; color:var(--ks-fg); background:transparent; border:0; }
+#kitab-admin-mock .ks-tree { margin-bottom:8px; }
+#kitab-admin-mock .ks-tree summary { display:flex; align-items:center; gap:6px; padding:8px 2px; font-weight:500; list-style:none; cursor:pointer; }
+#kitab-admin-mock .ks-tree summary::-webkit-details-marker { display:none; }
+#kitab-admin-mock .ks-tree[open] summary .ks-chevron { transform:rotate(90deg); }
+#kitab-admin-mock .ks-tree-item { display:block; padding:7px 8px 7px 24px; color:var(--ks-muted); font-size:13px; line-height:1.4; }
+#kitab-admin-mock .ks-manage { margin-top:18px; border-top:1px solid var(--ks-line); border-radius:0; padding-top:18px; }
+#kitab-admin-mock .ks-main { min-width:0; padding:44px 30px 52px; }
+#kitab-admin-mock .ks-content { max-width:768px; margin:auto; }
+#kitab-admin-mock h1 { font-size:30px; font-weight:600; letter-spacing:-1px; margin:0 0 28px; line-height:1.2; }
+#kitab-admin-mock h2 { font-size:17px; font-weight:600; letter-spacing:-.3px; margin:0 0 12px; display:flex; gap:8px; align-items:center; }
+#kitab-admin-mock .ks-section + .ks-section { margin-top:28px; }
+#kitab-admin-mock .ks-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+#kitab-admin-mock .ks-doc { padding:12px; min-height:64px; width:100%; align-items:flex-start; line-height:1.45; overflow-wrap:anywhere; }
+#kitab-admin-mock .ks-doc i { flex-shrink:0; margin-top:2px; color:var(--ks-muted); }
+#kitab-admin-mock .ks-doc span { min-width:0; }
+#kitab-admin-mock .ks-draft { display:inline-block; width:fit-content; font-size:11px; padding:1px 5px; border:1px solid var(--ks-line); border-radius:4px; margin-top:5px; color:var(--ks-muted); }
+#kitab-admin-mock .ks-badge { font-size:12px; border:1px solid var(--ks-line); padding:4px 7px; border-radius:5px; }
+#kitab-admin-mock kbd { font:11px inherit; color:var(--ks-muted); }
+@media(max-width:760px) { #kitab-admin-mock .ks-body { grid-template-columns:160px minmax(0,1fr); } #kitab-admin-mock .ks-main { padding:28px 20px; } #kitab-admin-mock .ks-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } #kitab-admin-mock .ks-picker { display:none; } }
+@media(max-width:500px) { #kitab-admin-mock .ks-body { grid-template-columns:1fr; } #kitab-admin-mock .ks-sidebar { border-right:0; border-bottom:1px solid var(--ks-line); padding:8px 12px; } #kitab-admin-mock .ks-grid { grid-template-columns:1fr; } #kitab-admin-mock .ks-search-label { display:none; } #kitab-admin-mock .ks-main { padding:24px 16px; } }
+</style>
+<div id="kitab-admin-mock" aria-label="Mockup beranda publik dan admin dengan gaya yang sama">
+  <header class="ks-header">
+    <div class="ks-row">
+      <i data-lucide="panel-left" aria-hidden="true"></i>
+      <div class="ks-brand"><i data-lucide="book-open" aria-hidden="true"></i>kitabsakti</div>
+    </div>
+    <div class="ks-row">
+      <button type="button" disabled><i data-lucide="search" aria-hidden="true"></i><span class="ks-search-label">Cari dokumentasi <kbd>Ctrl K</kbd></span></button>
+      <i data-lucide="sun-moon" aria-hidden="true"></i>
+      <span class="ks-badge" data-admin-only>Admin</span>
+      <button type="button" data-admin-only aria-label="Menu akun admin" disabled>AD</button>
+      <button type="button" data-public-only hidden disabled>Masuk</button>
+    </div>
+  </header>
+  <div class="ks-body">
+    <aside class="ks-sidebar" aria-label="Navigasi dokumentasi">
+      <label class="ks-filter"><i data-lucide="search" aria-hidden="true"></i><input type="search" placeholder="Filter menu…" aria-label="Filter menu dokumentasi"></label>
+      <details class="ks-tree" open>
+        <summary><i class="ks-chevron" data-lucide="chevron-right" aria-hidden="true"></i>Dokumentasi API</summary>
+        <span class="ks-tree-item">Pengenalan API</span>
+        <span class="ks-tree-item">Autentikasi</span>
+        <span class="ks-tree-item">Endpoint pengguna</span>
+        <span class="ks-tree-item">Penanganan error</span>
+        <span class="ks-tree-item" data-admin-only>Webhook · Draft</span>
+        <span class="ks-tree-item">Pagination</span>
+      </details>
+      <details class="ks-tree" open>
+        <summary><i class="ks-chevron" data-lucide="chevron-right" aria-hidden="true"></i>Arsitektur Sistem</summary>
+        <span class="ks-tree-item">Gambaran sistem</span>
+        <span class="ks-tree-item">Skema database</span>
+        <span class="ks-tree-item" data-admin-only>Alur deployment · Draft</span>
+      </details>
+      <details class="ks-tree" open>
+        <summary><i class="ks-chevron" data-lucide="chevron-right" aria-hidden="true"></i>SOP</summary>
+        <span class="ks-tree-item">Onboarding</span>
+        <span class="ks-tree-item">Prosedur backup</span>
+        <span class="ks-tree-item">Penanganan insiden</span>
+      </details>
+      <button type="button" class="ks-manage" data-admin-only disabled><i data-lucide="settings-2" aria-hidden="true"></i>Kelola ruang dan pengguna</button>
+    </aside>
+    <main class="ks-main">
+      <div class="ks-content">
+        <h1>Dokumentasi</h1>
+        <section class="ks-section">
+          <h2><i data-lucide="code-2" aria-hidden="true"></i>Dokumentasi API</h2>
+          <div class="ks-grid">
+            <button type="button" class="ks-doc" disabled><i data-lucide="file-text" aria-hidden="true"></i><span>Pengenalan API</span></button>
+            <button type="button" class="ks-doc" disabled><i data-lucide="file-text" aria-hidden="true"></i><span>Autentikasi</span></button>
+            <button type="button" class="ks-doc" disabled><i data-lucide="file-text" aria-hidden="true"></i><span>Endpoint pengguna</span></button>
+            <button type="button" class="ks-doc" disabled><i data-lucide="file-text" aria-hidden="true"></i><span>Penanganan error</span></button>
+            <button type="button" class="ks-doc" data-admin-only disabled><i data-lucide="file-text" aria-hidden="true"></i><span>Webhook<br><span class="ks-draft">Draft</span></span></button>
+            <button type="button" class="ks-doc" disabled><i data-lucide="file-text" aria-hidden="true"></i><span>Pagination</span></button>
+          </div>
+        </section>
+        <section class="ks-section">
+          <h2><i data-lucide="network" aria-hidden="true"></i>Arsitektur Sistem</h2>
+          <div class="ks-grid">
+            <button type="button" class="ks-doc" disabled><i data-lucide="file-text" aria-hidden="true"></i><span>Gambaran sistem</span></button>
+            <button type="button" class="ks-doc" disabled><i data-lucide="file-text" aria-hidden="true"></i><span>Skema database</span></button>
+            <button type="button" class="ks-doc" data-admin-only disabled><i data-lucide="file-text" aria-hidden="true"></i><span>Alur deployment<br><span class="ks-draft">Draft</span></span></button>
+          </div>
+        </section>
+        <section class="ks-section">
+          <h2><i data-lucide="clipboard-list" aria-hidden="true"></i>SOP</h2>
+          <div class="ks-grid">
+            <button type="button" class="ks-doc" disabled><i data-lucide="file-text" aria-hidden="true"></i><span>Onboarding</span></button>
+            <button type="button" class="ks-doc" disabled><i data-lucide="file-text" aria-hidden="true"></i><span>Prosedur backup</span></button>
+            <button type="button" class="ks-doc" disabled><i data-lucide="file-text" aria-hidden="true"></i><span>Penanganan insiden</span></button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('kitab-admin-mock');
+  const controls = document.getElementById('kitab-role-preview');
+  const filter = root.querySelector('input[type="search"]');
+  let role = 'admin';
+  function render() {
+    root.querySelectorAll('[data-admin-only]').forEach(el => { el.hidden = role !== 'admin'; });
+    root.querySelectorAll('[data-public-only]').forEach(el => { el.hidden = role !== 'public'; });
+    controls.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.previewRole === role)));
+    const query = filter.value.trim().toLocaleLowerCase('id');
+    root.querySelectorAll('.ks-tree').forEach(group => {
+      const groupMatch = group.querySelector('summary').textContent.toLocaleLowerCase('id').includes(query);
+      let visible = 0;
+      group.querySelectorAll('.ks-tree-item').forEach(item => {
+        item.hidden = (item.hasAttribute('data-admin-only') && role !== 'admin') || (!groupMatch && !item.textContent.toLocaleLowerCase('id').includes(query));
+        if (!item.hidden) visible++;
+      });
+      group.hidden = !visible;
+      if (query && visible) group.open = true;
+    });
+  }
+  controls.querySelectorAll('button').forEach(button => button.addEventListener('click', () => { role = button.dataset.previewRole; render(); }));
+  filter.addEventListener('input', render);
+  render();
+})();
+</script>
