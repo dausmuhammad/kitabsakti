@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { signOut } from "@/app/login/actions"
+import { ValidatedForm } from "@/components/ui/validated-form"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Field, FieldGroup } from "@/components/ui/field"
@@ -54,35 +55,35 @@ function AccountSettings({ account, onPending }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <form onSubmit={event => save(event, "name")}>
+      <ValidatedForm onSubmit={event => save(event, "name")}>
         <FieldGroup>
           <Field>
-            <Label htmlFor={id + "-name"}>Nama</Label>
+            <Label required htmlFor={id + "-name"}>Nama</Label>
             <Input id={id + "-name"} name="name" defaultValue={account.name} maxLength={80} autoComplete="name" required />
           </Field>
           {feedback("name")}
           <Button className="self-start" type="submit" disabled={pending}>Simpan nama</Button>
         </FieldGroup>
-      </form>
-      <form className="border-t pt-5" onSubmit={event => save(event, "password")}>
+      </ValidatedForm>
+      <ValidatedForm className="border-t pt-5" onSubmit={event => save(event, "password")}>
         <FieldGroup>
           <Field>
-            <Label htmlFor={id + "-current"}>Kata sandi saat ini</Label>
+            <Label required htmlFor={id + "-current"}>Kata sandi saat ini</Label>
             <Input id={id + "-current"} name="currentPassword" type="password" autoComplete="current-password" maxLength={256} required />
           </Field>
           <Field>
-            <Label htmlFor={id + "-new"}>Kata sandi baru</Label>
+            <Label required htmlFor={id + "-new"}>Kata sandi baru</Label>
             <Input id={id + "-new"} name="newPassword" type="password" autoComplete="new-password" minLength={12} maxLength={256} required />
           </Field>
           <Field>
-            <Label htmlFor={id + "-confirm"}>Ulangi kata sandi baru</Label>
-            <Input id={id + "-confirm"} name="confirmPassword" type="password" autoComplete="new-password" minLength={12} maxLength={256} required />
+            <Label required htmlFor={id + "-confirm"}>Ulangi kata sandi baru</Label>
+            <Input id={id + "-confirm"} name="confirmPassword" data-matches="newPassword" type="password" autoComplete="new-password" minLength={12} maxLength={256} required />
           </Field>
           <p className="text-sm text-muted-foreground">Minimal 12 karakter. Setelah diganti, lo perlu masuk lagi.</p>
           {feedback("password")}
           <Button className="self-start" variant="outline" type="submit" disabled={pending}>Ganti kata sandi</Button>
         </FieldGroup>
-      </form>
+      </ValidatedForm>
     </div>
   )
 }
@@ -115,9 +116,9 @@ export function AccountMenu({ account }) {
           onCloseAutoFocus={event => { if (view) event.preventDefault() }}>
           <Button variant="ghost" className="justify-start" onClick={() => openView("profile")}>Profil</Button>
           <Button variant="ghost" className="justify-start" onClick={() => openView("settings")}>Pengaturan</Button>
-          <form action={signOut} className="mt-1 border-t pt-1">
+          <ValidatedForm action={signOut} className="mt-1 border-t pt-1">
             <Button type="submit" variant="ghost" className="w-full justify-start">Keluar</Button>
-          </form>
+          </ValidatedForm>
         </PopoverContent>
       </Popover>
       <Dialog open={Boolean(view)} onOpenChange={open => { if (!open && !pending) setView(null) }}>

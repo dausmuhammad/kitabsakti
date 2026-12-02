@@ -159,14 +159,16 @@ export function EditableDocument({ page, spaceId, isAdmin, metadata }) {
       {(state.error || (action !== "delete" && error)) && <p role="alert" className="text-sm text-destructive">{state.error || error}</p>}
       {state.error && <Button variant="outline" className="self-start" onClick={() => { void flush().catch(() => {}) }}>Coba simpan lagi</Button>}
       <div>
-        <Label htmlFor="document-title" className="sr-only">Judul halaman</Label>
-        <Input id="document-title" value={title} maxLength={200} disabled={busy}
+        <Label required htmlFor="document-title" className="mb-2">Judul halaman</Label>
+        <Input id="document-title" value={title} required maxLength={200} disabled={busy}
           className="h-auto border-transparent px-0 text-3xl font-semibold tracking-tight shadow-none md:text-4xl"
           aria-invalid={!title.trim()}
+          aria-describedby={!title.trim() ? "document-title-error" : undefined}
           onChange={event => {
             setTitle(event.target.value)
             if (event.target.value.trim()) queue({ title: event.target.value })
           }} />
+        {!title.trim() && <p id="document-title-error" className="mt-2 text-sm text-destructive">Judul halaman wajib diisi.</p>}
       </div>
       <p className="text-sm text-muted-foreground">{metadata}</p>
       <DocEditorWrapper key={canvas.revision} blocks={canvas.blocks} headings={headings}

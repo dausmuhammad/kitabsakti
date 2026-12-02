@@ -1,4 +1,7 @@
+"use client"
+
 import * as React from "react"
+import { FieldError, useFieldError } from "./validated-form"
 import { cn } from "cn"
 
 function Input({
@@ -6,8 +9,9 @@ function Input({
   type,
   ...props
 }) {
+  const error = useFieldError(props.id)
   return (
-    <input
+    <><input
       type={type}
       data-slot="input"
       className={cn(
@@ -15,7 +19,9 @@ function Input({
         className
       )}
       {...props}
-    />
+      aria-invalid={error ? true : props["aria-invalid"]}
+      aria-describedby={[props["aria-describedby"], error && `${props.id}-error`].filter(Boolean).join(" ") || undefined}
+    /><FieldError id={props.id} /></>
   )
 }
 

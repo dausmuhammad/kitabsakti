@@ -151,9 +151,8 @@ function SpaceNavigation({ groups, space, trail, currentSlug, onNavigate }) {
   )
 }
 
-export function MobileNavigation({ spaces, space, trail, currentSlug, role, pageGroups }) {
+export function MobileNavigation({ space, trail, currentSlug, role, pageGroups, catalogNavigation }) {
   const [open, setOpen] = useState(false)
-  if (!spaces.length && role !== "admin") return null
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
@@ -171,7 +170,8 @@ export function MobileNavigation({ spaces, space, trail, currentSlug, role, page
           <SheetDescription>Halaman dikelompokkan berdasarkan ruang.</SheetDescription>
         </SheetHeader>
         <div className="flex min-h-0 flex-col gap-4 overflow-y-auto px-3 pb-4">
-          {!!pageGroups?.length && <SpaceNavigation groups={pageGroups} space={space} trail={trail} currentSlug={currentSlug} onNavigate={() => setOpen(false)} />}
+
+          {catalogNavigation ? <div onClick={event => {if(event.target.closest("a")) setOpen(false)}}>{catalogNavigation}</div> : !!pageGroups?.length && <SpaceNavigation groups={pageGroups} space={space} trail={trail} currentSlug={currentSlug} onNavigate={() => setOpen(false)} />}
           {role && space && <CreatePageModal spaceId={space.id} onNavigate={() => setOpen(false)} />}
           {role === "admin" && <div className="border-t pt-4"><AdminManageDialog currentSpaceId={space?.id} /></div>}
         </div>
@@ -180,11 +180,11 @@ export function MobileNavigation({ spaces, space, trail, currentSlug, role, page
   )
 }
 
-export function LeftSidebar({ space, trail, currentSlug, role, pageGroups }) {
-  if (!space && role !== "admin" && !pageGroups?.length) return null
+export function LeftSidebar({ space, trail, currentSlug, role, pageGroups, catalogNavigation }) {
   return (
     <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-72 shrink-0 overflow-x-hidden overflow-y-auto border-e bg-sidebar px-2 py-6 lg:group-data-[sidebar=open]/workspace:block" id="desktop-page-tree">
-      {!!pageGroups?.length && <SpaceNavigation groups={pageGroups} space={space} trail={trail} currentSlug={currentSlug} />}
+
+      {catalogNavigation ?? (!!pageGroups?.length && <SpaceNavigation groups={pageGroups} space={space} trail={trail} currentSlug={currentSlug} />)}
       {role && space && <div className="mt-4"><CreatePageModal spaceId={space.id} /></div>}
       {role === "admin" && <div className="mt-4 border-t pt-4"><AdminManageDialog currentSpaceId={space?.id} /></div>}
     </aside>

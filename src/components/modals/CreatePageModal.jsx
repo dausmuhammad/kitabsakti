@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react"
 import { useRouter } from "next/navigation"
+import { ValidatedForm } from "@/components/ui/validated-form"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Field, FieldGroup } from "@/components/ui/field"
@@ -54,16 +55,16 @@ export function CreatePageModal({ spaceId, parentId, onNavigate, onClose }) {
           <DialogTitle>{label}</DialogTitle>
           <DialogDescription>Halaman dibuat sebagai draf.</DialogDescription>
         </DialogHeader>
-        <form onSubmit={create}>
+        <ValidatedForm onSubmit={create}>
           <FieldGroup>
             <Field>
-              <Label htmlFor={id + "-title"}>Judul</Label>
+              <Label required htmlFor={id + "-title"}>Judul</Label>
               <Input id={id + "-title"} name="title" maxLength={200} required autoFocus />
             </Field>
             <Field>
-              <Label htmlFor={id + "-template"}>Template</Label>
+              <Label required htmlFor={id + "-template"}>Template</Label>
               <Select value={template} onValueChange={setTemplate}>
-                <SelectTrigger id={id + "-template"} className="w-full"><SelectValue /></SelectTrigger>
+                <SelectTrigger aria-required="true" data-value={template} id={id + "-template"} className="w-full"><SelectValue /></SelectTrigger>
                 <SelectContent><SelectGroup>
                   {Object.entries(docTemplates).map(([key, item]) => <SelectItem key={key} value={key}>{item.name}</SelectItem>)}
                 </SelectGroup></SelectContent>
@@ -72,7 +73,7 @@ export function CreatePageModal({ spaceId, parentId, onNavigate, onClose }) {
             {error && <p role="alert" className="text-destructive">{error}</p>}
             <DialogFooter><Button type="submit" disabled={pending}>Buat halaman</Button></DialogFooter>
           </FieldGroup>
-        </form>
+        </ValidatedForm>
       </DialogContent>
     </Dialog>
   )

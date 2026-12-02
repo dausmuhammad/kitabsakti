@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cn } from "cn"
 import { Select as SelectPrimitive } from "radix-ui"
+import { FieldError, useFieldError } from "./validated-form"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { UnfoldMoreIcon, Tick02Icon, ArrowUp01Icon, ArrowDown01Icon } from "@hugeicons/core-free-icons"
 
@@ -37,8 +38,9 @@ function SelectTrigger({
   children,
   ...props
 }) {
+  const error = useFieldError(props.id)
   return (
-    <SelectPrimitive.Trigger
+    <><SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={size}
       className={cn(
@@ -46,12 +48,14 @@ function SelectTrigger({
         className
       )}
       {...props}
+      aria-invalid={error ? true : props["aria-invalid"]}
+      aria-describedby={[props["aria-describedby"], error && `${props.id}-error`].filter(Boolean).join(" ") || undefined}
     >
       {children}
       <SelectPrimitive.Icon asChild>
         <HugeiconsIcon icon={UnfoldMoreIcon} strokeWidth={2} className="pointer-events-none size-4 text-muted-foreground" />
       </SelectPrimitive.Icon>
-    </SelectPrimitive.Trigger>
+    </SelectPrimitive.Trigger><FieldError id={props.id} /></>
   )
 }
 

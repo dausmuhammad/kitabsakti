@@ -6,6 +6,8 @@ import { Label as LabelPrimitive } from "radix-ui"
 
 function Label({
   className,
+  required,
+  children,
   ...props
 }) {
   return (
@@ -16,7 +18,7 @@ function Label({
         className
       )}
       {...props}
-    />
+    >{children}{required && <><span aria-hidden="true" className="text-destructive">*</span><span className="sr-only">wajib diisi</span></>}</LabelPrimitive.Root>
   )
 }
 

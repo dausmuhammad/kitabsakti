@@ -4,6 +4,7 @@ import { useId, useState } from "react"
 import { useRouter } from "next/navigation"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowDown01Icon, ArrowUp01Icon } from "@hugeicons/core-free-icons"
+import { ValidatedForm } from "@/components/ui/validated-form"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
@@ -78,15 +79,15 @@ function SpaceForm({ space, busy, onSave, onCancel }) {
   }
 
   return (
-    <form onSubmit={submit}>
+    <ValidatedForm onSubmit={submit}>
       <FieldGroup>
         <Field>
-          <Label htmlFor={id + "-name"}>Nama ruang</Label>
+          <Label required htmlFor={id + "-name"}>Nama ruang</Label>
           <Input id={id + "-name"} name="name" defaultValue={space?.name} required maxLength={80} />
         </Field>
         {!space && <Field>
-          <Label htmlFor={id + "-slug"}>Slug</Label>
-          <Input id={id + "-slug"} name="slug" placeholder="dokumentasi-api" required maxLength={80} pattern="[a-z0-9]+(?:-[a-z0-9]+)*" />
+          <Label required htmlFor={id + "-slug"}>Slug</Label>
+          <Input id={id + "-slug"} name="slug" placeholder="dokumentasi-api" required maxLength={80} pattern="[a-z0-9]+(?:-[a-z0-9]+)*" data-pattern-message="Gunakan huruf kecil, angka, dan tanda hubung, misalnya dokumentasi-api." />
         </Field>}
         <Field>
           <Label htmlFor={id + "-icon"}>Ikon (opsional)</Label>
@@ -102,7 +103,7 @@ function SpaceForm({ space, busy, onSave, onCancel }) {
           <Button type="button" variant="outline" disabled={busy} onClick={onCancel}>Batal</Button>
         </div>
       </FieldGroup>
-    </form>
+    </ValidatedForm>
   )
 }
 
@@ -153,7 +154,7 @@ function SpacesPanel({ spaces, busy, mutate }) {
 function RolePicker({ id, value, onChange, disabled, label }) {
   return (
     <Select value={value} onValueChange={onChange} disabled={disabled}>
-      <SelectTrigger id={id} aria-label={label}><SelectValue /></SelectTrigger>
+      <SelectTrigger id={id} aria-label={label} aria-required="true" data-value={value}><SelectValue /></SelectTrigger>
       <SelectContent><SelectGroup>
         <SelectItem value="editor">Editor</SelectItem>
         <SelectItem value="admin">Admin</SelectItem>
@@ -193,20 +194,20 @@ function UsersPanel({ users, busy, mutate }) {
   return (
     <div className="flex flex-col gap-4">
       {showForm ? (
-        <form onSubmit={create}>
+        <ValidatedForm onSubmit={create}>
           <FieldGroup>
-            <Field><Label htmlFor={id + "-name"}>Nama</Label><Input id={id + "-name"} name="name" required maxLength={80} /></Field>
-            <Field><Label htmlFor={id + "-email"}>Email</Label><Input id={id + "-email"} name="email" type="email" required maxLength={254} /></Field>
-            <Field><Label htmlFor={id + "-password"}>Kata sandi</Label>
+            <Field><Label required htmlFor={id + "-name"}>Nama</Label><Input id={id + "-name"} name="name" required maxLength={80} /></Field>
+            <Field><Label required htmlFor={id + "-email"}>Email</Label><Input id={id + "-email"} name="email" type="email" required maxLength={254} /></Field>
+            <Field><Label required htmlFor={id + "-password"}>Kata sandi</Label>
               <Input id={id + "-password"} name="password" type="password" autoComplete="new-password" required minLength={12} maxLength={256} />
             </Field>
-            <Field><Label htmlFor={id + "-role"}>Peran</Label><RolePicker id={id + "-role"} value={role} onChange={setRole} disabled={busy} /></Field>
+            <Field><Label required htmlFor={id + "-role"}>Peran</Label><RolePicker id={id + "-role"} value={role} onChange={setRole} disabled={busy} /></Field>
             <div className="flex gap-2">
               <Button type="submit" disabled={busy}>Buat pengguna</Button>
               <Button type="button" variant="outline" disabled={busy} onClick={() => setShowForm(false)}>Batal</Button>
             </div>
           </FieldGroup>
-        </form>
+        </ValidatedForm>
       ) : <Button className="self-start" disabled={busy} onClick={() => {
         setError("")
         setRole("editor")

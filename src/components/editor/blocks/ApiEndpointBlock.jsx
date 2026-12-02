@@ -1,6 +1,7 @@
 import { useId, useState } from "react"
 import { createReactBlockSpec } from "@blocknote/react"
 import { Badge } from "@/components/ui/badge"
+import { HttpMethodBadge, httpMethodStyle } from "@/components/common/HttpMethodBadge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
@@ -40,9 +41,9 @@ function ApiEndpoint({ block, editor }) {
         {editable ? (
           <>
             <Select value={method} onValueChange={value => update("method", value)}>
-              <SelectTrigger aria-label="Metode HTTP" className="font-mono"><SelectValue /></SelectTrigger>
+              <SelectTrigger aria-label="Metode HTTP" className={"font-mono " + httpMethodStyle(method)}><SelectValue /></SelectTrigger>
               <SelectContent><SelectGroup>
-                {httpMethods.map(value => <SelectItem key={value} value={value}>{value}</SelectItem>)}
+                {httpMethods.map(value => <SelectItem key={value} value={value}><HttpMethodBadge method={value} /></SelectItem>)}
               </SelectGroup></SelectContent>
             </Select>
             <Input aria-label="Path endpoint" value={path} className="min-w-0 flex-[1_1_10rem] font-mono"
@@ -50,7 +51,7 @@ function ApiEndpoint({ block, editor }) {
           </>
         ) : (
           <>
-            <Badge variant="secondary" className="font-mono">{method}</Badge>
+            <HttpMethodBadge method={method} />
             <code className="min-w-0 flex-1 break-all text-sm">{path}</code>
           </>
         )}

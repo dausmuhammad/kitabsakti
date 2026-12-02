@@ -56,7 +56,7 @@ export function SearchCommandDialog() {
           }
         }}
         title="Cari dokumentasi"
-        description="Cari judul atau isi halaman."
+        description="Cari halaman dokumentasi atau endpoint API."
       >
         <Command shouldFilter={false}>
           <CommandInput placeholder="Cari dokumentasi…" value={query} onValueChange={setQuery} maxLength={200} />

@@ -152,3 +152,10 @@ src/
 - State clearly which files will be created or modified and confirm alignment with this specification.
 - Never silently introduce unrequested features, mock shortcuts in production paths, or raw native browser form/UI controls where shadcn/ui applies.
 - Ask for explicit user confirmation whenever an implementation choice requires extending scope or selecting between unspecified architectural options.
+
+## 10. API Catalog
+
+API Catalog manual dan sinkronisasi OpenAPI merupakan perluasan lingkup yang diminta
+pengguna. Kebutuhan, hak akses, penyimpanan, dan batasan implementasinya dijelaskan
+di [API Catalog](docs/04-api-catalog.md). Katalog memakai JavaScript, Next.js App Router,
+PostgreSQL, dan kontrol shadcn/ui yang sama dengan workspace dokumentasi.
