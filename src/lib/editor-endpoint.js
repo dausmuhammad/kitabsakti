@@ -24,7 +24,7 @@ export function editorEndpoint(handler, { admin = false } = {}) {
     } catch (error) {
       const status = error.status ?? (error instanceof SyntaxError ? 400 : 500)
       if (status === 500) console.error(error)
-      return Response.json({ error: status === 500 ? "Permintaan gagal." : error.message }, { status, headers })
+      return Response.json({ error: status === 500 ? "Permintaan belum berhasil. Silakan coba lagi." : error.message }, { status, headers })
     }
   }
 }

@@ -22,9 +22,9 @@ const schema = BlockNoteSchema.create().extend({
 })
 
 const documentationItems = [
-  { type: "callout", title: "Callout", aliases: ["alert", "catatan", "peringatan"], icon: InformationCircleIcon },
-  { type: "apiEndpoint", title: "API Endpoint", aliases: ["api", "endpoint", "http"], icon: CodeIcon },
-  { type: "mermaid", title: "Mermaid", aliases: ["diagram", "flowchart"], icon: WorkflowSquare03Icon },
+  { type: "callout", title: "Catatan", aliases: ["alert", "catatan", "peringatan"], icon: InformationCircleIcon },
+  { type: "apiEndpoint", title: "Endpoint API", aliases: ["api", "endpoint", "http"], icon: CodeIcon },
+  { type: "mermaid", title: "Diagram Mermaid", aliases: ["diagram", "flowchart"], icon: WorkflowSquare03Icon },
 ]
 
 export default function BlockNoteCanvas({ blocks, headings, editable = false, onChange, uploadFile }) {

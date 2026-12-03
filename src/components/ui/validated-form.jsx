@@ -15,7 +15,9 @@ function errorsFor(form) {
   for (const input of form.querySelectorAll("input[id], textarea[id], [role=combobox][id]")) {
     if (input.disabled || input.type === "hidden" || input.type === "checkbox") continue
     const match = input.dataset.matches ? form.elements.namedItem(input.dataset.matches)?.value : undefined
-    const error = fieldError({value: input.dataset.value ?? input.value, required: input.required || input.getAttribute("aria-required") === "true", type:input.type, minLength:input.minLength, maxLength:input.maxLength, pattern:input.pattern, patternMessage:input.dataset.patternMessage, json:input.dataset.json, matches:match})
+    const labelElement = [...form.querySelectorAll("label")].find(label => label.htmlFor === input.id)
+    const label = labelElement ? [...labelElement.childNodes].filter(node => node.nodeType === 3).map(node => node.textContent).join("").trim() : input.getAttribute("aria-label")
+    const error = fieldError({value: input.dataset.value ?? input.value, required: input.required || input.getAttribute("aria-required") === "true", label, type:input.type, minLength:input.minLength, maxLength:input.maxLength, pattern:input.pattern, patternMessage:input.dataset.patternMessage, json:input.dataset.json, matches:match})
     if (error) errors[input.id] = error
   }
   return errors

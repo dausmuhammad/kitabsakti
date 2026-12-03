@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { editorRequest } from "@/lib/editor-request"
+import { notify } from "@/lib/notify"
 
 function AccountSettings({ account, onPending }) {
   const router = useRouter()
@@ -22,7 +23,7 @@ function AccountSettings({ account, onPending }) {
     event.preventDefault()
     const data = Object.fromEntries(new FormData(event.currentTarget))
     if (action === "password" && data.newPassword !== data.confirmPassword) {
-      setResult({ action, error: "Konfirmasi kata sandi belum cocok." })
+      setResult({ action, error: "Konfirmasi kata sandi tidak sama dengan kata sandi baru." })
       return
     }
     setPending(true)
@@ -37,7 +38,7 @@ function AccountSettings({ account, onPending }) {
         router.refresh()
         return
       }
-      setResult({ action, message: "Nama diperbarui." })
+      notify("Nama akun diperbarui.")
       router.refresh()
     } catch (error) {
       setResult({ action, error: error.message })
@@ -79,7 +80,7 @@ function AccountSettings({ account, onPending }) {
             <Label required htmlFor={id + "-confirm"}>Ulangi kata sandi baru</Label>
             <Input id={id + "-confirm"} name="confirmPassword" data-matches="newPassword" type="password" autoComplete="new-password" minLength={12} maxLength={256} required />
           </Field>
-          <p className="text-sm text-muted-foreground">Minimal 12 karakter. Setelah diganti, lo perlu masuk lagi.</p>
+          <p className="text-sm text-muted-foreground">Gunakan minimal 12 karakter. Setelah mengganti kata sandi, silakan masuk kembali.</p>
           {feedback("password")}
           <Button className="self-start" variant="outline" type="submit" disabled={pending}>Ganti kata sandi</Button>
         </FieldGroup>
@@ -128,7 +129,7 @@ export function AccountMenu({ account }) {
         }}>
           <DialogHeader>
             <DialogTitle>{view === "profile" ? "Profil" : "Pengaturan akun"}</DialogTitle>
-            <DialogDescription>{view === "profile" ? "Informasi akun lo." : "Ubah nama atau kata sandi akun lo."}</DialogDescription>
+            <DialogDescription>{view === "profile" ? "Informasi akun Anda." : "Kelola nama dan kata sandi akun Anda."}</DialogDescription>
           </DialogHeader>
           {view === "profile" ? (
             <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">

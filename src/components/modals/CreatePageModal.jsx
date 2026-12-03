@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { docTemplates } from "@/lib/doc-templates"
 import { editorRequest } from "@/lib/editor-request"
+import { notify } from "@/lib/notify"
 
 export function CreatePageModal({ spaceId, parentId, onNavigate, onClose }) {
   const router = useRouter()
@@ -28,6 +29,7 @@ export function CreatePageModal({ spaceId, parentId, onNavigate, onClose }) {
     setError("")
     try {
       const { href } = await editorRequest("/api/pages", { method: "POST", body: { title, spaceId, parentId, template } })
+      notify("Halaman dibuat sebagai draf.")
       setOpen(false)
       onClose?.()
       onNavigate?.()

@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import { themeBootstrap } from "@/lib/theme"
+import { FeedbackNotice } from "@/components/common/FeedbackNotice"
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +28,7 @@ export default function RootLayout({ children }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">{children}<FeedbackNotice /></body>
     </html>
   );
 }

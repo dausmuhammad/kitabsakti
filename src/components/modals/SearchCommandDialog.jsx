@@ -40,11 +40,11 @@ export function SearchCommandDialog() {
   const current = response?.query === query ? response : null
   return (
     <>
-      <Button variant="outline" size="icon" onClick={openSearch} className="md:w-52 md:justify-start md:px-3 lg:w-64">
+      <Button variant="outline" size="icon" onClick={openSearch} aria-label="Cari dokumentasi atau API" className="gap-2 md:w-60 md:justify-start md:px-3 lg:w-72">
         <HugeiconsIcon icon={Search01Icon} data-icon="inline-start" />
-        <span className="hidden md:inline">Cari dokumentasi</span>
-        <kbd className="ml-auto hidden text-xs text-muted-foreground lg:inline">⌘/Ctrl K</kbd>
-        <span className="sr-only md:hidden">Cari dokumentasi</span>
+        <span className="hidden min-w-0 flex-1 truncate text-left md:inline">Cari dokumentasi atau API</span>
+        <kbd className="ml-auto hidden shrink-0 text-xs text-muted-foreground lg:inline">⌘/Ctrl K</kbd>
+        <span className="sr-only md:hidden">Cari dokumentasi atau API</span>
       </Button>
       <CommandDialog
         open={open}
@@ -55,20 +55,21 @@ export function SearchCommandDialog() {
             setResponse(null)
           }
         }}
-        title="Cari dokumentasi"
+        title="Cari dokumentasi atau API"
         description="Cari halaman dokumentasi atau endpoint API."
       >
         <Command shouldFilter={false}>
-          <CommandInput placeholder="Cari dokumentasi…" value={query} onValueChange={setQuery} maxLength={200} />
+          <CommandInput placeholder="Cari halaman, layanan, atau endpoint…" value={query} onValueChange={setQuery} maxLength={200} />
           <CommandList>
             <CommandEmpty>
-              {!query.trim() ? "Ketik judul atau isi halaman." :
+              {!query.trim() ? "Masukkan judul halaman, nama layanan, atau path endpoint." :
                 !current ? "Mencari…" :
-                current.error ? "Pencarian tidak tersedia." : "Tidak ada hasil."}
+                current.error ? "Pencarian belum berhasil. Silakan coba lagi." : "Tidak ada hasil. Coba kata kunci lain."}
             </CommandEmpty>
-            {current?.pages?.length > 0 && (
-              <CommandGroup heading="Halaman">
-                {current.pages.map(page => (
+            {[{label:"Dokumentasi",api:false},{label:"API Catalog",api:true}].map(group => {
+              const results = current?.pages?.filter(page => page.href.startsWith("/api-catalog/") === group.api) ?? []
+              return results.length > 0 && <CommandGroup key={group.label} heading={group.label}>
+                {results.map(page => (
                   <CommandItem key={page.href} value={page.href} onSelect={() => {
                     setOpen(false)
                     setQuery("")
@@ -80,7 +81,7 @@ export function SearchCommandDialog() {
                   </CommandItem>
                 ))}
               </CommandGroup>
-            )}
+            })}
           </CommandList>
         </Command>
       </CommandDialog>

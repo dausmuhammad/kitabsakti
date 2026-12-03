@@ -77,7 +77,7 @@ export async function saveService(db, user, body, id) {
         if (/[\r\n]/.test(value)) fail(400, "Kredensial tidak boleh mengandung baris baru.")
         secret = encryptSecret(value)
       } else if (previous?.auth_type === authType && previous?.source_url === url && previous?.auth_header === header) secret = previous.auth_secret
-      if (!secret) fail(400, "Masukkan kredensial sumber.")
+      if (!secret) fail(400, "Masukkan token atau API key untuk mengakses spesifikasi OpenAPI.")
     }
     const interval = Number(body.interval_minutes ?? 0)
     if (![0, 15, 60, 1440].includes(interval) || (!url && interval)) fail(400, "Jadwal sinkronisasi tidak valid.")
@@ -118,7 +118,7 @@ export async function saveEndpoint(db, user, serviceId, body, endpointId) {
       if (!previous || typeof body.notes !== "string" || body.notes.length > 20000) fail(400, "Catatan tidak valid.")
       result = await client.query("UPDATE api_endpoints SET notes=$1,updated_at=now() WHERE id=$2 RETURNING *", [body.notes, previous.id])
     } else {
-      if (previous?.source === "openapi") fail(400, "Detail endpoint OpenAPI mengikuti sumber. Gunakan catatan tambahan.")
+      if (previous?.source === "openapi") fail(400, "Detail endpoint ini mengikuti spesifikasi OpenAPI. Gunakan Catatan tim untuk menambahkan informasi internal.")
       const method = text(body.method, "Method", 10).toUpperCase()
       const path = text(body.path, "Path", 1000)
       if (!catalogMethods.includes(method) || !path.startsWith("/") || /[\s?#]/.test(path)) fail(400, "Method atau path tidak valid.")
@@ -136,6 +136,30 @@ export async function saveEndpoint(db, user, serviceId, body, endpointId) {
     return result.rows[0]
   })
 }
+export async function deleteService(db, user, serviceId, body) {
+  if (!isCatalogAdmin(user)) fail(403, "Hanya admin yang dapat menghapus layanan.")
+  return transaction(db, async client => {
+    const service = await serviceById(client, serviceId, user, true)
+    if (body.revision !== service.revision) fail(409, "Layanan berubah. Muat ulang sebelum menghapus.")
+    await client.query("DELETE FROM api_services WHERE id=$1", [service.id])
+    return { ok: true }
+  })
+}
+
+export async function deleteEndpoint(db, user, serviceId, endpointId, body) {
+  if (!isCatalogEditor(user)) fail(403, "Akses editor diperlukan.")
+  return transaction(db, async client => {
+    const service = await serviceById(client, serviceId, user, true)
+    if (body.revision !== service.revision) fail(409, "Katalog berubah. Muat ulang sebelum menghapus.")
+    const { rows: [endpoint] } = await client.query("SELECT id,source FROM api_endpoints WHERE id=$1 AND service_id=$2", [catalogId(endpointId), service.id])
+    if (!endpoint) fail(404, "Endpoint tidak ditemukan.")
+    if (endpoint.source !== "manual") fail(400, "Endpoint dari OpenAPI tidak dapat dihapus melalui katalog. Kelola endpoint ini melalui spesifikasi sumber.")
+    await client.query("DELETE FROM api_endpoints WHERE id=$1 AND service_id=$2", [endpoint.id, service.id])
+    await client.query("UPDATE api_services SET revision=revision+1 WHERE id=$1", [service.id])
+    return { ok: true }
+  })
+}
+
 export async function prepareSync(db, serviceId, user, { fetchSpec = fetchOpenApi } = {}) {
   const service = await serviceById(db, serviceId, user)
   if (!isCatalogAdmin(user)) fail(403, "Hanya admin yang dapat sinkronisasi.")

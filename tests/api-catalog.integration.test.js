@@ -3,7 +3,7 @@ import assert from "node:assert/strict"
 import { randomUUID } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import pg from "pg"
-import { saveService, saveEndpoint, catalogDetail, listCatalog, searchCatalog, prepareSync, applySync } from "../src/lib/api-catalog-store.js"
+import { saveService, saveEndpoint, deleteService, deleteEndpoint, catalogDetail, listCatalog, searchCatalog, prepareSync, applySync } from "../src/lib/api-catalog-store.js"
 
 test("database lifecycle: roles, mixed sources, atomic conflicts, stale reviews and note preservation", { skip:!process.env.DATABASE_URL }, async () => {
   const schema = "catalog_test_" + randomUUID().replaceAll("-", "")
@@ -92,6 +92,27 @@ test("database lifecycle: roles, mixed sources, atomic conflicts, stale reviews 
     assert.equal((await listCatalog(pool,null)).length,1)
     assert.ok((await searchCatalog(pool,"user",null)).length>0)
     assert.ok(service.revision>1)
+    await assert.rejects(deleteService(pool,editor,service.id,{revision:service.revision}),{status:403})
+    await assert.rejects(deleteService(pool,admin,service.id,{revision:service.revision-1}),{status:409})
+    await assert.rejects(deleteEndpoint(pool,null,service.id,endpoint.id,{revision:service.revision}),{status:403})
+    await assert.rejects(deleteEndpoint(pool,editor,service.id,endpoint.id,{revision:service.revision}),{status:400})
+    const manual = await saveEndpoint(pool,editor,service.id,{method:"DELETE",path:"/manual-delete-test",title:"Disposable manual endpoint",tags:[],definition,revision:service.revision})
+    detail = await catalogDetail(pool,service.id,admin)
+    await assert.rejects(deleteEndpoint(pool,editor,service.id,manual.id,{revision:service.revision}),{status:409})
+    const other = await saveService(pool,admin,{name:"Other service",visibility:"internal",team_code:"BAS"})
+    await assert.rejects(deleteEndpoint(pool,editor,other.id,manual.id,{revision:other.revision}),{status:404})
+    review = await prepare(firstSpec)
+    await deleteEndpoint(pool,editor,service.id,manual.id,{revision:detail.service.revision})
+    const afterDelete = await catalogDetail(pool,service.id,admin)
+    assert.ok(afterDelete.endpoints.every(item=>item.id!==manual.id))
+    assert.equal(afterDelete.service.revision,detail.service.revision+1)
+    await assert.rejects(applySync(pool,service.id,review.id,{},admin),{status:409})
+    await assert.rejects(deleteEndpoint(pool,editor,service.id,manual.id,{revision:afterDelete.service.revision}),{status:404})
+    await deleteService(pool,admin,service.id,{revision:afterDelete.service.revision})
+    await assert.rejects(catalogDetail(pool,service.id,admin),{status:404})
+    assert.equal((await pool.query("SELECT count(*)::int AS count FROM api_endpoints WHERE service_id=$1",[service.id])).rows[0].count,0)
+    assert.equal((await pool.query("SELECT count(*)::int AS count FROM api_sync_runs WHERE service_id=$1",[service.id])).rows[0].count,0)
+    assert.equal((await catalogDetail(pool,other.id,admin)).service.name,"Other service")
   } finally {
     if (pool) await pool.end()
     // Only this test's randomly named schema can be removed.

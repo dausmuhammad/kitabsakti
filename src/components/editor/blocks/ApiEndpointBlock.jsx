@@ -28,9 +28,9 @@ function ApiEndpoint({ block, editor }) {
   async function copyPath() {
     try {
       await navigator.clipboard.writeText(path)
-      setCopyState("URL disalin")
+      setCopyState("Path berhasil disalin.")
     } catch {
-      setCopyState("Gagal menyalin")
+      setCopyState("Path belum berhasil disalin.")
     }
   }
 
@@ -55,7 +55,7 @@ function ApiEndpoint({ block, editor }) {
             <code className="min-w-0 flex-1 break-all text-sm">{path}</code>
           </>
         )}
-        <Button variant="outline" size="sm" onClick={copyPath} disabled={!path}>{copyState || "Salin URL"}</Button>
+        <Button variant="outline" size="sm" onClick={copyPath} disabled={!path}>{copyState || "Salin path"}</Button>
         <span className="sr-only" role="status">{copyState}</span>
       </div>
       <div className="flex flex-col gap-3 p-3 sm:p-4">
@@ -76,14 +76,14 @@ function ApiEndpoint({ block, editor }) {
         )}
         <Tabs defaultValue="request" className="min-w-0">
           <TabsList className="grid h-auto! w-full grid-cols-3 items-stretch gap-0.5">
-            <TabsTrigger value="headers" className={tabClass}>Request Headers</TabsTrigger>
-            <TabsTrigger value="request" className={tabClass}>Request Body</TabsTrigger>
-            <TabsTrigger value="response" className={tabClass}>Response Example</TabsTrigger>
+            <TabsTrigger value="headers" className={tabClass}>Header request</TabsTrigger>
+            <TabsTrigger value="request" className={tabClass}>Request body</TabsTrigger>
+            <TabsTrigger value="response" className={tabClass}>Contoh response</TabsTrigger>
           </TabsList>
           {[
-            { value: "headers", label: "Request Headers", key: "requestHeaders", body: requestHeaders, placeholder: "Accept: application/json\nAuthorization: Bearer <token>" },
-            { value: "request", label: "Request Body", key: "requestBody", body: requestBody },
-            { value: "response", label: "Response Example", key: "responseBody", body: responseBody },
+            { value: "headers", label: "Header request", key: "requestHeaders", body: requestHeaders, placeholder: "Accept: application/json\nAuthorization: Bearer <token>" },
+            { value: "request", label: "Request body", key: "requestBody", body: requestBody },
+            { value: "response", label: "Contoh response", key: "responseBody", body: responseBody },
           ].map(item => (
             <TabsContent key={item.value} value={item.value}>
               {editable ? <Textarea aria-label={item.label} value={item.body} placeholder={item.placeholder} rows={5} className="font-mono"

@@ -40,12 +40,12 @@ export function RevisionHistorySheet({ endpoint, onRestore, onClose }) {
       <SheetContent side="right">
         <SheetHeader>
           <SheetTitle>Riwayat revisi</SheetTitle>
-          <SheetDescription>Pemulihan mengganti judul dan isi. Versi saat ini disimpan di riwayat.</SheetDescription>
+          <SheetDescription>Pilih revisi untuk memulihkan judul dan isi halaman. Versi saat ini tetap disimpan dalam riwayat.</SheetDescription>
         </SheetHeader>
         <div className="min-h-0 overflow-y-auto px-4 pb-4">
           {error && <p role="alert" className="mb-3 text-sm text-destructive">{error}</p>}
           {!error && !revisions && <p className="text-sm text-muted-foreground">Memuat revisi…</p>}
-          {revisions?.length === 0 && <p className="text-sm text-muted-foreground">Belum ada revisi.</p>}
+          {revisions?.length === 0 && <p className="text-sm text-muted-foreground">Belum ada revisi tersimpan untuk halaman ini.</p>}
           {revisions?.length > 0 && (
             <ul className="divide-y">
               {revisions.map(revision => (
@@ -54,7 +54,7 @@ export function RevisionHistorySheet({ endpoint, onRestore, onClose }) {
                     <p className="break-words text-sm font-medium">{revision.title}</p>
                     <p className="text-xs text-muted-foreground">{dateFormat.format(new Date(revision.created_at))} · {revision.saved_by}</p>
                   </div>
-                  <Button size="sm" variant="outline" disabled={pending} onClick={() => restore(revision.id)}>Pulihkan</Button>
+                  <Button size="sm" variant="outline" disabled={pending} onClick={() => restore(revision.id)}>Pulihkan revisi</Button>
                 </li>
               ))}
             </ul>

@@ -17,6 +17,7 @@ import { CreatePageModal } from "@/components/modals/CreatePageModal"
 import { RevisionHistorySheet } from "@/components/modals/RevisionHistorySheet"
 import { usePageDraft } from "@/hooks/use-page-draft"
 import { editorRequest } from "@/lib/editor-request"
+import { notify } from "@/lib/notify"
 import { extractToc } from "@/lib/toc-extractor"
 import { DocEditorWrapper } from "./DocEditorWrapper"
 
@@ -79,6 +80,7 @@ export function EditableDocument({ page, spaceId, isAdmin, metadata }) {
         const result = await editorRequest(endpoint, { method: "PATCH", body: { version: version.current, status: nextStatus } })
         version.current = result.version
         setStatus(result.status)
+        notify(result.status === "published" ? "Halaman berhasil diterbitkan." : "Halaman dikembalikan ke draf.")
         refresh()
       })
     } catch (error) {
@@ -92,6 +94,7 @@ export function EditableDocument({ page, spaceId, isAdmin, metadata }) {
         method: "POST", body: { version: version.current, revisionId },
       })
       version.current = result.version
+      notify("Revisi halaman dipulihkan.")
       setTitle(result.title)
       setHeadings(extractToc(result.blocks))
       setCanvas(previous => ({ blocks: result.blocks, revision: previous.revision + 1 }))

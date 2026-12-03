@@ -23,6 +23,13 @@ Detail menampilkan method, path, asal Manual/OpenAPI, deskripsi, parameter, requ
 body, response per status, serta autentikasi. Catatan tim tersimpan secara terpisah.
 Endpoint manual dapat diedit. Endpoint OpenAPI mengikuti spesifikasi sumber.
 
+Admin dapat menghapus layanan beserta seluruh endpoint, catatan, contoh payload, dan
+riwayat sinkronisasinya melalui dialog konfirmasi. Editor dan admin dapat menghapus
+endpoint manual. Endpoint OpenAPI tidak dapat dihapus manual; endpoint yang hilang
+dari sumber tetap diberi penanda. Penghapusan memakai validasi peran dan revision
+di server agar perubahan terbaru tidak terhapus oleh tampilan lama. Penghapusan
+hanya memengaruhi data katalog, bukan API asli.
+
 Editor dan admin dapat melengkapi contoh payload JSON manual untuk request dan setiap
 kode response endpoint OpenAPI. Contoh disimpan di `api_endpoints.payload_examples`,
 terpisah dari definisi sumber, sehingga tetap ada saat sinkronisasi atau endpoint

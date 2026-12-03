@@ -7,6 +7,6 @@ export async function editorRequest(url, { method = "GET", body } = {}) {
     cache: "no-store",
   })
   const data = await response.json()
-  if (!response.ok) throw new Error(data.error ?? "Permintaan gagal.")
+  if (!response.ok) throw new Error(data.error ?? "Permintaan belum berhasil. Silakan coba lagi.")
   return data
 }

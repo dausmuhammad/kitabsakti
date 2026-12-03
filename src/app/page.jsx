@@ -10,7 +10,7 @@ export default async function Home() {
   const {session,spaces,pageGroups} = await getWorkspace()
   return <WorkspaceShell home spaces={spaces} account={session?.user} pageGroups={pageGroups}>
     <div className="space-y-6">
-      <div className="space-y-2"><h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Pusat pengetahuan tim</h1><p className="text-muted-foreground">Dokumentasi API, arsitektur sistem, dan SOP dalam satu tempat.</p></div>
+      <div className="space-y-2"><h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Pusat dokumentasi tim</h1><p className="text-muted-foreground">Temukan panduan teknis, SOP, dan referensi API tim.</p></div>
       <div className="grid gap-3 md:grid-cols-2">
         {[{title:"Dokumentasi",icon:File01Icon,href:"/documents",description:"Panduan, arsitektur sistem, dan SOP dalam ruang dokumentasi.",action:"Buka Dokumentasi"},{title:"API Catalog",icon:CodeIcon,href:"/api-catalog",description:"Layanan API per tim, schema, serta contoh request dan response.",action:"Buka API Catalog"}].map(item => <section key={item.href} className="flex flex-col items-start gap-3 rounded-lg border bg-card p-5"><div className="flex items-center gap-3"><div className="rounded-md bg-primary/10 p-2 text-primary"><HugeiconsIcon icon={item.icon} size={22} aria-hidden="true" /></div><h2 className="text-lg font-semibold">{item.title}</h2></div><p className="text-sm leading-relaxed text-muted-foreground">{item.description}</p><Button asChild variant={item.href === "/documents" ? "default" : "outline"} className="mt-auto"><Link href={item.href}>{item.action}</Link></Button></section>)}
       </div>

@@ -8,7 +8,7 @@ export const catalogTeams = [
 ]
 
 export function catalogTeamGroups(services) {
-  return [...catalogTeams, { code: "", name: "Belum ditentukan" }].map(team => ({
+  return [...catalogTeams, { code: "", name: "Tim belum ditentukan" }].map(team => ({
     ...team, services: services.filter(service => (service.team_code ?? "") === team.code),
   }))
 }

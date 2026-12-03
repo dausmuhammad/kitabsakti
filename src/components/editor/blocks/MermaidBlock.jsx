@@ -66,8 +66,8 @@ function MermaidDiagram({ block, editor }) {
           // eslint-disable-next-line @next/next/no-img-element -- Mermaid provides a temporary SVG blob URL.
           <img src={current.url} alt={caption || "Diagram Mermaid"} /> :
           <p role="status" className="text-sm text-muted-foreground">
-            {!code.trim() ? "Diagram kosong." :
-              current?.error ? "Sintaks Mermaid tidak valid." : "Memuat diagram…"}
+            {!code.trim() ? "Belum ada diagram untuk ditampilkan." :
+              current?.error ? "Diagram belum dapat ditampilkan. Periksa kembali sintaks Mermaid." : "Memuat diagram…"}
           </p>}
       </div>
       {editable ? <Input aria-label="Keterangan diagram" value={caption} placeholder="Keterangan diagram"

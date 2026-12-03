@@ -26,7 +26,10 @@ kelompok **Belum ditentukan**. Pengelompokan ini tidak mengubah hak akses layana
 
 Buka **API Catalog** dari menu atas. Admin dapat membuat layanan untuk tim pemilik,
 mengatur visibilitas internal/publik, dan menghubungkan sumber OpenAPI. Editor dan admin
-dapat menambahkan atau mengedit endpoint manual serta menyimpan catatan internal.
+dapat menambahkan, mengedit, atau menghapus endpoint manual serta menyimpan catatan internal.
+Admin dapat menghapus layanan beserta seluruh data katalognya melalui konfirmasi.
+Penghapusan bersifat permanen dan tidak memengaruhi API asli. Endpoint OpenAPI tetap
+mengikuti sumber dan tidak dapat dihapus manual.
 Pembaca publik hanya melihat layanan publik dan tidak menerima catatan tim, URL sumber,
 atau kredensial sumber.
 

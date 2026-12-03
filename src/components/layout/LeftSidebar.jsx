@@ -112,11 +112,11 @@ function SpaceNavigation({ groups, space, trail, currentSlug, onNavigate }) {
     <div className="flex flex-col gap-1" data-page-filter={Boolean(filter)} onKeyDown={handleKeys}>
       <InputGroup className="mb-2 h-8">
         <InputGroupAddon><HugeiconsIcon icon={Search01Icon} aria-hidden="true" /></InputGroupAddon>
-        <InputGroupInput ref={input} type="search" aria-label="Filter menu dokumentasi" aria-keyshortcuts="/"
-          placeholder="Filter menu…" value={filter} onChange={event => setFilter(event.target.value)} />
+        <InputGroupInput ref={input} type="search" aria-label="Cari halaman atau ruang" aria-keyshortcuts="/"
+          placeholder="Cari halaman atau ruang…" value={filter} onChange={event => setFilter(event.target.value)} />
         <InputGroupAddon align="inline-end" className="hidden lg:flex"><kbd aria-hidden="true" className="border px-1 text-xs">/</kbd></InputGroupAddon>
       </InputGroup>
-      {!visibleGroups.length && <p role="status" className="px-2 py-2 text-sm text-muted-foreground">Tidak ada menu yang cocok.</p>}
+      {!visibleGroups.length && <p role="status" className="px-2 py-2 text-sm text-muted-foreground">Halaman atau ruang tidak ditemukan. Coba kata kunci lain.</p>}
       {visibleGroups.map(group => {
         const active = group.space.id === space?.id
         return (
@@ -166,8 +166,8 @@ export function MobileNavigation({ space, trail, currentSlug, role, pageGroups, 
           if (focused?.matches("input, a[href]") && focused.closest('[data-page-filter="true"]')) event.preventDefault()
         }}>
         <SheetHeader>
-          <SheetTitle>Dokumentasi</SheetTitle>
-          <SheetDescription>Halaman dikelompokkan berdasarkan ruang.</SheetDescription>
+          <SheetTitle>{catalogNavigation ? "API Catalog" : "Dokumentasi"}</SheetTitle>
+          <SheetDescription>{catalogNavigation ? "Pilih layanan atau cari endpoint API." : "Pilih ruang dan halaman dokumentasi."}</SheetDescription>
         </SheetHeader>
         <div className="flex min-h-0 flex-col gap-4 overflow-y-auto px-3 pb-4">
 
@@ -182,7 +182,7 @@ export function MobileNavigation({ space, trail, currentSlug, role, pageGroups, 
 
 export function LeftSidebar({ space, trail, currentSlug, role, pageGroups, catalogNavigation }) {
   return (
-    <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-72 shrink-0 overflow-x-hidden overflow-y-auto border-e bg-sidebar px-2 py-6 lg:group-data-[sidebar=open]/workspace:block" id="desktop-page-tree">
+    <aside className="sticky top-[var(--workspace-header)] hidden h-[calc(100dvh-var(--workspace-header))] w-72 shrink-0 overflow-x-hidden overflow-y-auto border-e bg-sidebar px-2 py-6 lg:group-data-[sidebar=open]/workspace:block" id="desktop-page-tree">
 
       {catalogNavigation ?? (!!pageGroups?.length && <SpaceNavigation groups={pageGroups} space={space} trail={trail} currentSlug={currentSlug} />)}
       {role && space && <div className="mt-4"><CreatePageModal spaceId={space.id} /></div>}

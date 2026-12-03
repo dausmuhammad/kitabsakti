@@ -19,6 +19,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { editorRequest } from "@/lib/editor-request"
+import { notify } from "@/lib/notify"
 
 function ConfirmChange({ label, title, description, onConfirm, disabled }) {
   const [open, setOpen] = useState(false)
@@ -99,7 +100,7 @@ function SpaceForm({ space, busy, onSave, onCancel }) {
         </Field>
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
         <div className="flex gap-2">
-          <Button type="submit" disabled={busy}>{space ? "Simpan ruang" : "Buat ruang"}</Button>
+          <Button type="submit" disabled={busy}>{space ? "Simpan ruang" : "Tambah ruang"}</Button>
           <Button type="button" variant="outline" disabled={busy} onClick={onCancel}>Batal</Button>
         </div>
       </FieldGroup>
@@ -124,9 +125,9 @@ function SpacesPanel({ spaces, busy, mutate }) {
     <div className="flex flex-col gap-4">
       {form ? <SpaceForm key={form.id ?? "new"} space={form.id ? form : null} busy={busy}
         onSave={(method, data) => mutate("spaces", method, data)} onCancel={() => setForm(null)} /> :
-        <Button className="self-start" onClick={() => setForm({})} disabled={busy}>Ruang baru</Button>}
+        <Button className="self-start" onClick={() => setForm({})} disabled={busy}>Tambah ruang</Button>}
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-      {!spaces.length && <p className="text-sm text-muted-foreground">Belum ada ruang.</p>}
+      {!spaces.length && <p className="text-sm text-muted-foreground">Belum ada ruang dokumentasi. Pilih Tambah ruang untuk memulai.</p>}
       <ul className="divide-y">
         {spaces.map((space, index) => (
           <li key={space.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
@@ -141,7 +142,7 @@ function SpacesPanel({ spaces, busy, mutate }) {
                 onClick={() => move(space.id, "down")}><HugeiconsIcon icon={ArrowDown01Icon} /></Button>
               <Button size="sm" variant="outline" disabled={busy} onClick={() => setForm(space)}>Edit</Button>
               <ConfirmChange label="Hapus ruang" title={"Hapus " + space.name + "?"}
-                description="Ruang hanya bisa dihapus setelah seluruh halamannya dihapus."
+                description="Hapus seluruh halaman di dalam ruang ini sebelum menghapus ruang."
                 disabled={busy} onConfirm={() => mutate("spaces", "DELETE", { id: space.id })} />
             </div>
           </li>
@@ -203,7 +204,7 @@ function UsersPanel({ users, busy, mutate }) {
             </Field>
             <Field><Label required htmlFor={id + "-role"}>Peran</Label><RolePicker id={id + "-role"} value={role} onChange={setRole} disabled={busy} /></Field>
             <div className="flex gap-2">
-              <Button type="submit" disabled={busy}>Buat pengguna</Button>
+              <Button type="submit" disabled={busy}>Tambah pengguna</Button>
               <Button type="button" variant="outline" disabled={busy} onClick={() => setShowForm(false)}>Batal</Button>
             </div>
           </FieldGroup>
@@ -212,7 +213,7 @@ function UsersPanel({ users, busy, mutate }) {
         setError("")
         setRole("editor")
         setShowForm(true)
-      }}>Pengguna baru</Button>}
+      }}>Tambah pengguna</Button>}
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
       <ul className="divide-y">
         {users.map(user => (
@@ -226,7 +227,7 @@ function UsersPanel({ users, busy, mutate }) {
                 onChange={role => updateRole(user.id, role)} />
               {user.deactivated_at ? <Badge variant="secondary">Nonaktif</Badge> :
                 <ConfirmChange label="Nonaktifkan" title={"Nonaktifkan " + user.name + "?"}
-                  description="Sesi pengguna akan diakhiri dan pengguna tidak bisa masuk lagi."
+                  description="Pengguna akan dikeluarkan dari aplikasi dan tidak dapat masuk kembali selama akunnya nonaktif."
                   disabled={busy} onConfirm={() => mutate("users", "PATCH", { id: user.id, deactivate: true })} />}
             </div>
           </li>
@@ -261,6 +262,7 @@ export function AdminManageDialog({ currentSpaceId }) {
       await editorRequest(endpoint, { method, body })
       const items = await editorRequest(endpoint)
       setData(current => ({ ...current, [resource]: items }))
+      notify(resource === "spaces" ? (method === "DELETE" ? "Ruang dokumentasi dihapus." : "Ruang dokumentasi tersimpan.") : "Data pengguna tersimpan.")
       if (resource === "spaces" && method === "DELETE" && body.id === currentSpaceId) router.push("/")
     } finally {
       router.refresh()

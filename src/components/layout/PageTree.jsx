@@ -12,7 +12,7 @@ export function PageTree({ tree, space, trail, currentSlug, onNavigate, showHead
             <PageTreeItem key={page.id} page={page} spaceSlug={space.slug} trail={trail} currentSlug={currentSlug} onNavigate={onNavigate} expandMatches={expandMatches} />
           ))}
         </ul>
-      ) : <p className="px-2 text-sm text-muted-foreground">Belum ada halaman.</p>}
+      ) : <p className="px-2 text-sm text-muted-foreground">Ruang ini belum memiliki halaman yang dapat Anda akses.</p>}
     </nav>
   )
 }
